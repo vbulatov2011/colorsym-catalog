@@ -539,6 +539,59 @@
     } catch (e) {}
   }
 
+  function probeCatalogWebGL() {
+    var out = { webglVersion: 'unavailable', version: '', glsl: '', vendor: '', renderer: '', unmaskedVendor: '', unmaskedRenderer: '', maxTex: 0, maxVp: '' };
+    try {
+      var c = document.createElement('canvas');
+      var gl = c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (!gl) return out;
+      var is2 = (typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext);
+      out.webglVersion = is2 ? 'WebGL 2.0' : 'WebGL 1.0';
+      var gp = function (k) { try { return gl.getParameter(k); } catch (e) { return null; } };
+      out.version = String(gp(gl.VERSION) || '');
+      out.glsl = String(gp(gl.SHADING_LANGUAGE_VERSION) || '');
+      out.vendor = String(gp(gl.VENDOR) || '');
+      out.renderer = String(gp(gl.RENDERER) || '');
+      out.maxTex = Number(gp(gl.MAX_TEXTURE_SIZE)) || 0;
+      var vp = gp(gl.MAX_VIEWPORT_DIMS);
+      if (vp && vp.length >= 2) out.maxVp = vp[0] + 'x' + vp[1];
+      var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      if (dbg) {
+        out.unmaskedVendor = String(gp(dbg.UNMASKED_VENDOR_WEBGL) || '');
+        out.unmaskedRenderer = String(gp(dbg.UNMASKED_RENDERER_WEBGL) || '');
+      }
+      var lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+    } catch (e) {}
+    return out;
+  }
+
+  function formatCatalogDiagnostics() {
+    var gl = probeCatalogWebGL();
+    var nav = navigator || {};
+    var scr = screen || {};
+    var coarse = (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) ? 'coarse' : 'fine';
+    var pageUrl = location.origin + location.pathname + location.search;
+    var lines = [
+      '=== Color Groups Catalog Diagnostics ===',
+      'App:              Color Groups Catalog',
+      'Release ID:       ' + releaseId,
+      'Timestamp:        ' + new Date().toISOString(),
+      'Page URL:         ' + pageUrl,
+      'Browser UA:       ' + (nav.userAgent || 'n/a'),
+      'Platform:         ' + (nav.platform || 'n/a') + ' | Cores: ' + (nav.hardwareConcurrency || 'n/a') + ' | Memory: ' + (nav.deviceMemory ? (nav.deviceMemory + ' GB') : 'n/a') + ' | Touch: ' + (typeof nav.maxTouchPoints === 'number' ? nav.maxTouchPoints : 'n/a') + ' | Pointer: ' + coarse,
+      'Screen / View:    ' + (scr.width || '?') + 'x' + (scr.height || '?') + ' | Viewport: ' + (window.innerWidth || '?') + 'x' + (window.innerHeight || '?') + ' | DPR: ' + (window.devicePixelRatio || 1),
+      'WebGL Context:    ' + gl.webglVersion + (gl.version ? ' (' + gl.version + ')' : ''),
+      'GLSL Version:     ' + (gl.glsl || 'n/a'),
+      'GL Vendor:        ' + (gl.vendor || 'n/a'),
+      'GL Renderer:      ' + (gl.renderer || 'n/a'),
+      'Unmasked Vendor:  ' + (gl.unmaskedVendor || '(masked / unavailable)'),
+      'Unmasked GPU:     ' + (gl.unmaskedRenderer || '(masked / unavailable)'),
+      'GL Limits:        MAX_TEXTURE_SIZE=' + (gl.maxTex || 'n/a') + ' | MAX_VIEWPORT=' + (gl.maxVp || 'n/a'),
+    ];
+    return lines.join('\n');
+  }
+
   function syncAboutInfo() {
     var codeEl = document.getElementById('cab-release-id');
     if (codeEl) {
@@ -560,17 +613,18 @@
       '@media (pointer:coarse){.cat-about-btn{min-width:34px;min-height:32px}}' +
       '#cat-about-modal[hidden]{display:none!important}' +
       '#cat-about-modal{position:fixed;inset:0;z-index:96;background:rgba(12,15,22,.58);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:1rem}' +
-      '.cab-dialog{width:min(440px,100%);max-height:calc(100dvh - 2rem);display:flex;flex-direction:column;background:var(--panel,#fff);border:1px solid var(--line,#d0d7de);border-radius:var(--radius-lg,12px);box-shadow:var(--shadow-md,0 10px 28px rgba(0,0,0,.22));overflow:hidden;color:var(--ink,#1f2328)}' +
+      '.cab-dialog{width:min(450px,100%);max-height:calc(100dvh - 2rem);display:flex;flex-direction:column;background:var(--panel,#fff);border:1px solid var(--line,#d0d7de);border-radius:var(--radius-lg,12px);box-shadow:var(--shadow-md,0 10px 28px rgba(0,0,0,.22));overflow:hidden;color:var(--ink,#1f2328)}' +
       '.cab-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.8rem 1rem;background:var(--header-bg,#f6f8fa);border-bottom:1px solid var(--rule,#e5e7eb)}' +
       '.cab-title{margin:0;font-size:1rem;font-weight:700;line-height:1.25;color:var(--ink,#1f2328)}' +
       '.cab-sub{font-size:.78rem;color:var(--muted,#57606a);margin-top:.1rem}' +
       '.cab-x{font-size:1.15rem;line-height:1;touch-action:manipulation}' +
-      '.cab-body{padding:.95rem 1rem;overflow-y:auto;display:flex;flex-direction:column;gap:.8rem}' +
+      '.cab-body{padding:.95rem 1rem;overflow-y:auto;display:flex;flex-direction:column;gap:.75rem}' +
       '.cab-desc,.cab-credits{margin:0;font-size:.86rem;line-height:1.5;color:var(--ink-2,#32383f)}' +
       '.cab-credits{font-size:.82rem;color:var(--muted,#57606a)}' +
       '.cab-release{display:flex;align-items:center;gap:.55rem;padding:.55rem .75rem;background:var(--panel-alt,#f6f8fa);border:1px solid var(--line,#d0d7de);border-radius:var(--radius-md,8px)}' +
       '.cab-release-lbl{font-size:.72rem;font-weight:650;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#57606a);white-space:nowrap}' +
       '.cab-release-id{flex:1 1 auto;min-width:0;font-family:var(--mono,monospace);font-size:.88rem;font-weight:600;color:var(--ink,#1f2328);user-select:all;overflow-wrap:anywhere}' +
+      '.cab-copy-hint{margin:-.35rem 0 0;font-size:.74rem;color:var(--muted,#57606a)}' +
       '.cab-links{display:flex;flex-wrap:wrap;gap:.45rem .85rem;font-size:.83rem}' +
       '.cab-foot{display:flex;justify-content:flex-end;gap:.5rem;padding:.65rem 1rem;border-top:1px solid var(--rule,#e5e7eb);background:var(--panel-alt,#f6f8fa)}';
     document.head.appendChild(st);
@@ -608,8 +662,9 @@
       '    <div class="cab-release">' +
       '      <span class="cab-release-lbl">Release ID</span>' +
       '      <code class="cab-release-id" id="cab-release-id"></code>' +
-      '      <button type="button" class="btn sm" id="cab-copy" title="Copy Release ID to clipboard">Copy</button>' +
+      '      <button type="button" class="btn sm" id="cab-copy" title="Copy Release ID, browser, WebGL, GPU, and display diagnostics to clipboard">Copy Info</button>' +
       '    </div>' +
+      '    <div class="cab-copy-hint" id="cab-copy-hint">Copy Info puts Release ID, browser, WebGL &amp; display details on clipboard.</div>' +
       '    <p class="cab-credits">Created by <b>Vladimir Bulatov</b> with help from <b>Yaroslav Bulatov</b>, <b>Chaim Goodman-Strauss</b>, and <b>Scott Vorthmann</b>.</p>' +
       '    <div class="cab-links">' +
       '      <a href="' + esc(sRoot + 'index.html') + '">Introduction</a>' +
@@ -626,6 +681,7 @@
     document.body.appendChild(modal);
 
     var copyBtn = modal.querySelector('#cab-copy');
+    var copyHint = modal.querySelector('#cab-copy-hint');
     var closeBtnFoot = modal.querySelector('#cab-close-foot');
     var copyTimer = null;
 
@@ -649,10 +705,15 @@
       downInsideDialog = false;
     });
     copyBtn.addEventListener('click', function () {
-      copyText(releaseId).then(function () {
-        copyBtn.textContent = 'Copied';
+      var report = formatCatalogDiagnostics();
+      copyText(report).then(function () {
+        copyBtn.textContent = 'Copied!';
+        if (copyHint) copyHint.textContent = 'Full diagnostics copied to clipboard \u2014 paste into a bug report.';
         if (copyTimer) clearTimeout(copyTimer);
-        copyTimer = setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
+        copyTimer = setTimeout(function () {
+          copyBtn.textContent = 'Copy Info';
+          if (copyHint) copyHint.textContent = 'Copy Info puts Release ID, browser, WebGL & display details on clipboard.';
+        }, 2200);
       });
     });
     document.addEventListener('keydown', function (e) {

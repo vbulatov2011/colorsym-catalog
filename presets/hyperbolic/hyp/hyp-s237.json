@@ -680,7 +680,7 @@
           },
           "options": {
             "animation": true,
-            "infinite": false
+            "infinite": true
           }
         }
       },
