@@ -177,12 +177,13 @@
     if (opt.iterations) {
       hashObj.params = { symmetry: { options: { iterations: opt.iterations } } };
     }
+    hashObj.params = hashObj.params || {};
+    var trPatch = { options: { animation: false } };
     if (opt.projection === 'sphere' || opt.projection === 'stereo') {
-      hashObj.params = hashObj.params || {};
-      var trPatch = { spherical: { enabled: opt.projection === 'sphere' } };
+      trPatch.spherical = { enabled: opt.projection === 'sphere' };
       if (opt.projection === 'sphere') trPatch.euclidean = { zoom: 0.92 };
-      hashObj.params.tools = { transform: { params: trPatch } };
     }
+    hashObj.params.tools = { transform: { params: trPatch } };
     var q = opt.ui ? ('?ui=' + encodeURIComponent(opt.ui)) : '';
     return base + appPath + q + '#' + encodeURIComponent(JSON.stringify(hashObj));
   }

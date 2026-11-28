@@ -22,6 +22,7 @@
 import * as esbuild from 'esbuild';
 import { readFile, readdir, mkdir } from 'node:fs/promises';
 import { dirname, posix, relative, resolve, sep } from 'node:path';
+import { applyAllPerfPatches } from './perf_patches.mjs';
 
 const stageDir = resolve(process.argv[2] || '');
 const outDir = resolve(process.argv[3] || '');
@@ -58,6 +59,7 @@ async function loadSvgMap(dirPath, keyTransform = (fn) => fn) {
 function symmhubBundlePlugin(stageRoot, bundleOutSubdir) {
   const stageRootResolved = resolve(stageRoot);
   let inlinedSvgs = 0;
+  const perfApplied = new Set();
 
   return {
     name: 'symmhub-compact-bundle',
@@ -68,9 +70,16 @@ function symmhubBundlePlugin(stageRoot, bundleOutSubdir) {
         if (relFromStage.startsWith('..')) return null;
 
         let src = await readFile(absPath, 'utf8');
-        if (!src.includes('import.meta.url')) return null;
-
         let changed = false;
+
+        const perfRes = applyAllPerfPatches(src, relFromStage);
+        if (perfRes.changed) {
+          src = perfRes.src;
+          changed = true;
+          for (const tag of perfRes.applied) perfApplied.add(tag);
+        }
+
+        if (src.includes('import.meta.url')) {
 
         // 1. Dynamic skin icons/cursors in lib/symhublib/ui/SymRendererSkin.js
         if (relFromStage === 'lib/symhublib/ui/SymRendererSkin.js') {
@@ -121,6 +130,7 @@ function symmhubBundlePlugin(stageRoot, bundleOutSubdir) {
           src = src.replace(/(?<![.'"`])\bimport\.meta\.url\b/g, replacement);
           changed = true;
         }
+        }
 
         return changed ? { contents: src, loader: 'js' } : null;
       });
@@ -128,6 +138,9 @@ function symmhubBundlePlugin(stageRoot, bundleOutSubdir) {
       build.onEnd(() => {
         if (inlinedSvgs > 0) {
           console.log(`  inlined ${inlinedSvgs} SVG icon entries into ${bundleOutSubdir} bundle`);
+        }
+        if (perfApplied.size > 0) {
+          console.log(`  applied performance patches [${[...perfApplied].join(', ')}] in ${bundleOutSubdir} bundle`);
         }
       });
     },

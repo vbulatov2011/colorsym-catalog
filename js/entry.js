@@ -295,6 +295,27 @@
   var liveTallBtn = document.getElementById('live-tall');
   var drawerState = { open: false, kind: 'coset', perm: 0 };
 
+  // Prevent page scrolling from being captured by the embedded SymDraw canvas (450 ms latch)
+  var scrollLatchTimer = 0;
+  function clearScrollLatch() {
+    if (scrollLatchTimer) {
+      clearTimeout(scrollLatchTimer);
+      scrollLatchTimer = 0;
+    }
+    if (iframe) iframe.style.pointerEvents = '';
+  }
+  if (iframe) {
+    window.addEventListener('scroll', function () {
+      if (!drawerState.open) return;
+      iframe.style.pointerEvents = 'none';
+      if (scrollLatchTimer) clearTimeout(scrollLatchTimer);
+      scrollLatchTimer = setTimeout(clearScrollLatch, 450);
+    }, { passive: true });
+    document.addEventListener('pointerdown', function (e) {
+      if (drawerState.open && e.target !== iframe) clearScrollLatch();
+    }, { passive: true });
+  }
+
   function isPhoneLive() {
     return isTouchDevice || !!(window.matchMedia && window.matchMedia('(max-width: 640px)').matches);
   }
