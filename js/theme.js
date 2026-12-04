@@ -183,6 +183,15 @@
       if (opt.projection === 'sphere') trPatch.euclidean = { zoom: 0.92 };
       hashObj.params.tools = { transform: { params: trPatch } };
     }
+    if (/symdraw_klm\.html$/i.test(appPath) && (opt.ui === 'simple' || opt.ui === 'bare')) {
+      hashObj.params = hashObj.params || {};
+      hashObj.params.tools = hashObj.params.tools || {};
+      hashObj.params.tools.transform = hashObj.params.tools.transform || {};
+      hashObj.params.tools.transform.params = Object.assign(
+        hashObj.params.tools.transform.params || {},
+        { mode: 'hyperbolic', inversive: { enabled: true } }
+      );
+    }
     var q = opt.ui ? ('?ui=' + encodeURIComponent(opt.ui)) : '';
     return base + appPath + q + '#' + encodeURIComponent(JSON.stringify(hashObj));
   }
