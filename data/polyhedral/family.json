@@ -11,8 +11,8 @@
  "hasAffineClasses": true,
  "curved": true,
  "sparse": true,
- "defaultPresetSet": "ph",
- "defaultPresetPrefix": "ph-",
+ "defaultPresetSet": "ph2",
+ "defaultPresetPrefix": "ph2-",
  "renderIterations": {
   "default": 40
  },

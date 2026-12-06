@@ -1,0 +1,437 @@
+{
+ "format": "colorsym-catalog-manifest",
+ "version": 3,
+ "group": {
+  "name": "*5",
+  "stem": "s5",
+  "family": "rosette",
+  "gens": "a b",
+  "relators": "a^2, b^2, (a*b)^5",
+  "geometry": {},
+  "geometryVerified": true
+ },
+ "maxIndex": 8,
+ "totalCount": 3,
+ "countPerIndex": [
+  {
+   "index": 1,
+   "count": 1
+  },
+  {
+   "index": 2,
+   "count": 1
+  },
+  {
+   "index": 5,
+   "count": 1
+  }
+ ],
+ "affineCountPerIndex": [
+  {
+   "index": 1,
+   "count": 1
+  },
+  {
+   "index": 2,
+   "count": 1
+  },
+  {
+   "index": 5,
+   "count": 1
+  }
+ ],
+ "subgroups": [
+  {
+   "id": "*5.1.1",
+   "index": 1,
+   "type": "*5",
+   "normal": true,
+   "placements": 1,
+   "cosets": "a a",
+   "orders": [
+    2,
+    2,
+    5
+   ],
+   "abelianization": "Z^0 + Z/2",
+   "colorAction": [
+    {
+     "generator": "a",
+     "perm": [
+      0
+     ],
+     "cycles": "e"
+    },
+    {
+     "generator": "b",
+     "perm": [
+      0
+     ],
+     "cycles": "e"
+    }
+   ],
+   "orbitReps": [
+    {
+     "word": "e",
+     "isometry": {
+      "type": "identity"
+     },
+     "text": "identity"
+    }
+   ],
+   "transversal": [
+    {
+     "word": "e",
+     "isometry": {
+      "type": "identity"
+     },
+     "text": "identity"
+    }
+   ],
+   "simplyConnected": true,
+   "hGenerators": [
+    {
+     "word": "a",
+     "isometry": {
+      "type": "reflection",
+      "axis": {
+       "point": [
+        0,
+        0
+       ],
+       "dir": [
+        1,
+        0
+       ]
+      }
+     },
+     "text": "reflection in line thru (0,0) dir (1,0)"
+    },
+    {
+     "word": "b",
+     "isometry": {
+      "type": "reflection",
+      "axis": {
+       "point": [
+        0,
+        0
+       ],
+       "dir": [
+        0.8090169943749475,
+        0.5877852522924731
+       ]
+      }
+     },
+     "text": "reflection in line thru (0,0) dir (0.809,0.5878)"
+    }
+   ],
+   "sideCounts": {
+    "boundary": 2,
+    "interior": 0
+   },
+   "name": "*5/*5[1]",
+   "affineClass": "*5/*5[1]"
+  },
+  {
+   "id": "*5.2.1",
+   "index": 2,
+   "type": "5",
+   "normal": true,
+   "placements": 1,
+   "cosets": "ba ba",
+   "orders": [
+    5,
+    5
+   ],
+   "abelianization": "Z^0 + Z/5",
+   "colorAction": [
+    {
+     "generator": "a",
+     "perm": [
+      1,
+      0
+     ],
+     "cycles": "(0 1)"
+    },
+    {
+     "generator": "b",
+     "perm": [
+      1,
+      0
+     ],
+     "cycles": "(0 1)"
+    }
+   ],
+   "orbitReps": [
+    {
+     "word": "e",
+     "isometry": {
+      "type": "identity"
+     },
+     "text": "identity"
+    },
+    {
+     "word": "b",
+     "isometry": {
+      "type": "reflection",
+      "axis": {
+       "point": [
+        0,
+        0
+       ],
+       "dir": [
+        0.8090169943749475,
+        0.5877852522924731
+       ]
+      }
+     },
+     "text": "reflection in line thru (0,0) dir (0.809,0.5878)"
+    }
+   ],
+   "transversal": [
+    {
+     "word": "e",
+     "isometry": {
+      "type": "identity"
+     },
+     "text": "identity"
+    },
+    {
+     "word": "b",
+     "isometry": {
+      "type": "reflection",
+      "axis": {
+       "point": [
+        0,
+        0
+       ],
+       "dir": [
+        0.8090169943749475,
+        0.5877852522924731
+       ]
+      }
+     },
+     "text": "reflection in line thru (0,0) dir (0.809,0.5878)"
+    }
+   ],
+   "simplyConnected": true,
+   "hGenerators": [
+    {
+     "word": "Ba",
+     "isometry": {
+      "type": "rotation",
+      "angle": -1.2566370614359172,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by -0.4*PI about (0,0)"
+    }
+   ],
+   "sideCounts": {
+    "boundary": 2,
+    "interior": 2
+   },
+   "name": "*5/5[2]",
+   "affineClass": "*5/5[2]"
+  },
+  {
+   "id": "*5.5.1",
+   "index": 5,
+   "type": "*",
+   "normal": false,
+   "placements": 5,
+   "cosets": "acbed badce",
+   "orders": [
+    2,
+    2
+   ],
+   "abelianization": "Z^0 + Z/2",
+   "colorAction": [
+    {
+     "generator": "a",
+     "perm": [
+      0,
+      2,
+      1,
+      4,
+      3
+     ],
+     "cycles": "(1 2)(3 4)"
+    },
+    {
+     "generator": "b",
+     "perm": [
+      1,
+      0,
+      3,
+      2,
+      4
+     ],
+     "cycles": "(0 1)(2 3)"
+    }
+   ],
+   "orbitReps": [
+    {
+     "word": "e",
+     "isometry": {
+      "type": "identity"
+     },
+     "text": "identity"
+    },
+    {
+     "word": "b",
+     "isometry": {
+      "type": "reflection",
+      "axis": {
+       "point": [
+        0,
+        0
+       ],
+       "dir": [
+        0.8090169943749475,
+        0.5877852522924731
+       ]
+      }
+     },
+     "text": "reflection in line thru (0,0) dir (0.809,0.5878)"
+    },
+    {
+     "word": "ab",
+     "isometry": {
+      "type": "rotation",
+      "angle": 1.2566370614359172,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by 0.4*PI about (0,0)"
+    },
+    {
+     "word": "bab",
+     "isometry": {
+      "type": "reflection",
+      "axis": {
+       "point": [
+        0,
+        0
+       ],
+       "dir": [
+        0.30901699437494745,
+        0.9510565162951535
+       ]
+      }
+     },
+     "text": "reflection in line thru (0,0) dir (0.309,0.9511)"
+    },
+    {
+     "word": "abab",
+     "isometry": {
+      "type": "rotation",
+      "angle": 2.5132741228718345,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by 0.8*PI about (0,0)"
+    }
+   ],
+   "transversal": [
+    {
+     "word": "e",
+     "isometry": {
+      "type": "identity"
+     },
+     "text": "identity"
+    },
+    {
+     "word": "b",
+     "isometry": {
+      "type": "reflection",
+      "axis": {
+       "point": [
+        0,
+        0
+       ],
+       "dir": [
+        0.8090169943749475,
+        0.5877852522924731
+       ]
+      }
+     },
+     "text": "reflection in line thru (0,0) dir (0.809,0.5878)"
+    },
+    {
+     "word": "ba",
+     "isometry": {
+      "type": "rotation",
+      "angle": -1.2566370614359172,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by -0.4*PI about (0,0)"
+    },
+    {
+     "word": "bab",
+     "isometry": {
+      "type": "reflection",
+      "axis": {
+       "point": [
+        0,
+        0
+       ],
+       "dir": [
+        0.30901699437494745,
+        0.9510565162951535
+       ]
+      }
+     },
+     "text": "reflection in line thru (0,0) dir (0.309,0.9511)"
+    },
+    {
+     "word": "ababab",
+     "isometry": {
+      "type": "rotation",
+      "angle": -2.5132741228718345,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by -0.8*PI about (0,0)"
+    }
+   ],
+   "simplyConnected": true,
+   "hGenerators": [
+    {
+     "word": "a",
+     "isometry": {
+      "type": "reflection",
+      "axis": {
+       "point": [
+        0,
+        0
+       ],
+       "dir": [
+        1,
+        0
+       ]
+      }
+     },
+     "text": "reflection in line thru (0,0) dir (1,0)"
+    }
+   ],
+   "sideCounts": {
+    "boundary": 2,
+    "interior": 8
+   },
+   "name": "*5/*[5]",
+   "affineClass": "*5/*[5]"
+  }
+ ]
+}

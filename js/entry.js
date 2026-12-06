@@ -11,7 +11,7 @@
   var LAYER_KEY = 'colorsym-catalog.entry.layers';
   var BG_KEY = 'colorsym-catalog.entry.backdrop';
   var SYNC_OV_KEY = 'colorsym-catalog.live.syncOverlays';
-  var PROJ_KEY = 'colorsym-catalog.live.projection';
+  var PROJ_KEY = 'colorsym-catalog.live.projection.v3';
   var PRESETS = {
     clean:   { pat: true,  ghost: true,  gfd: false, hfd: false, gtil: false, htil: false, gsym: false, hsym: false, g: false, f: false },
     domains: { pat: true,  ghost: true,  gfd: true,  hfd: true,  gtil: true,  htil: true,  gsym: false, hsym: false, g: true,  f: true  },
@@ -201,6 +201,7 @@
     if (!liveData || !window.CATALOG_LIVE) return null;
     var ov = currentOverlayOpt(kind);
     var proj = isSphericalLive() ? liveProj : undefined;
+    var presetSph = !!(liveData && liveData.presetSpherical);
     if (kind === 'group') {
       return window.CATALOG_LIVE.buildLiveUrl({
         app: liveData.app,
@@ -217,6 +218,7 @@
         ui: uiMode || '',
         overlays: ov,
         projection: proj,
+        presetSpherical: presetSph,
       });
     }
     var isOrbit = kind === 'orbit';
@@ -237,6 +239,7 @@
       ui: uiMode || '',
       overlays: ov,
       projection: proj,
+      presetSpherical: presetSph,
     });
   }
 

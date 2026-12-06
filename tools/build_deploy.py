@@ -71,9 +71,14 @@ SYMDRAW_VARIANTS = [
         'The 7 Euclidean strip frieze group motifs used in the Color Groups Catalog.',
     ),
     (
+        'rosette', 'Rosette', 'symdraw_rosette.html', 'symdraw_thumb_rosette.html',
+        'Rosette', ['rosette'],
+        'The 14 Euclidean rosette group motifs (n and *n for n = 2..8) used in the Color Groups Catalog.',
+    ),
+    (
         'spherical', 'Spherical', 'symdraw_spherical.html', 'symdraw_thumb_spherical.html',
         'Spherical', ['polyhedral', 'axial'],
-        'The 7 polyhedral and 49 axial spherical group motifs used in the Color Groups Catalog.',
+        'The 7 polyhedral and 35 axial spherical group motifs used in the Color Groups Catalog.',
     ),
     (
         'klm', 'KLM', 'symdraw_klm.html', 'symdraw_thumb_klm.html',
@@ -447,9 +452,23 @@ def _stage_symmhub_source(sh_out, family_preset_lists, mode='copy', release_id='
         stage_binary(os.path.join(sd_src, 'css', fn), os.path.join(sd_out, 'css', fn), mode='copy')
         stats['files'] += 1
 
-    for vkey, *_ in SYMDRAW_VARIANTS:
+    for vkey, _, _, _, _, fam_ids, _ in SYMDRAW_VARIANTS:
         img_name = f'tmb_{vkey}.png'
         src_img = os.path.join(sd_src, 'img', img_name)
+        if not os.path.exists(src_img):
+            # Fall back to a representative catalog preset thumbnail (.json.png) for this variant
+            for fid in fam_ids:
+                items = family_preset_lists.get(fid, [])
+                if not items:
+                    continue
+                ordered = [items[len(items) // 2]] + list(items)
+                for _, _, snap_rel in ordered:
+                    cand = P.path(snap_rel) + '.png'
+                    if os.path.exists(cand):
+                        src_img = cand
+                        break
+                if os.path.exists(src_img):
+                    break
         if os.path.exists(src_img):
             stage_binary(src_img, os.path.join(sd_out, 'img', img_name), mode=mode)
             stats['files'] += 1
@@ -902,7 +921,7 @@ def main():
     print(f"  Catalog: {cat_stats['html']} HTML, {cat_stats['binary']} assets, "
           f"{cat_stats['thumbs_generated']} generated sample thumbs, "
           f"{cat_stats['skipped_stray']} stray dev files skipped")
-    print(f"  SymmHub: {sh_stats['files']} files ({sh_stats['mode']}; 4 SymDraw apps + workers + assets)")
+    print(f"  SymmHub: {sh_stats['files']} files ({sh_stats['mode']}; {len(SYMDRAW_VARIANTS)} SymDraw apps + workers + assets)")
 
     if args.pack:
         pack_dir = os.path.abspath(args.pack)

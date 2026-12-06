@@ -1,0 +1,23 @@
+{
+ "name": "ro",
+ "label": "rosette tile-from-domain presets (n=2..8, <=8 colors)",
+ "created": "2026-12-04",
+ "family": "rosette",
+ "set": "ro",
+ "presets": {
+  "2": "presets/rosette/ro/ro-2.json",
+  "3": "presets/rosette/ro/ro-3.json",
+  "4": "presets/rosette/ro/ro-4.json",
+  "5": "presets/rosette/ro/ro-5.json",
+  "6": "presets/rosette/ro/ro-6.json",
+  "7": "presets/rosette/ro/ro-7.json",
+  "8": "presets/rosette/ro/ro-8.json",
+  "*2": "presets/rosette/ro/ro-s2.json",
+  "*3": "presets/rosette/ro/ro-s3.json",
+  "*4": "presets/rosette/ro/ro-s4.json",
+  "*5": "presets/rosette/ro/ro-s5.json",
+  "*6": "presets/rosette/ro/ro-s6.json",
+  "*7": "presets/rosette/ro/ro-s7.json",
+  "*8": "presets/rosette/ro/ro-s8.json"
+ }
+}

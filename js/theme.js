@@ -179,9 +179,27 @@
     }
     if (opt.projection === 'sphere' || opt.projection === 'stereo') {
       hashObj.params = hashObj.params || {};
-      var trPatch = { spherical: { enabled: opt.projection === 'sphere' } };
-      if (opt.projection === 'sphere') trPatch.euclidean = { zoom: 0.92 };
+      var isSphere = opt.projection === 'sphere';
+      var trPatch = {
+        mode: 'spherical',
+        inversive: { enabled: true },
+        spherical: { enabled: isSphere },
+      };
+      if (isSphere && !opt.presetSpherical) {
+        trPatch.euclidean = { zoom: 0.92 };
+      } else if (!isSphere && opt.presetSpherical) {
+        trPatch.euclidean = { zoom: 0.666667 };
+      }
       hashObj.params.tools = { transform: { params: trPatch } };
+    } else if (/symdraw_spherical\.html$/i.test(appPath)) {
+      hashObj.params = hashObj.params || {};
+      var sphPatch = {
+        mode: 'spherical',
+        inversive: { enabled: true },
+        spherical: { enabled: false },
+      };
+      if (opt.presetSpherical) sphPatch.euclidean = { zoom: 0.666667 };
+      hashObj.params.tools = { transform: { params: sphPatch } };
     }
     if (/symdraw_klm\.html$/i.test(appPath) && (opt.ui === 'simple' || opt.ui === 'bare')) {
       hashObj.params = hashObj.params || {};

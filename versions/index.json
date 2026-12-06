@@ -33,13 +33,29 @@
    "label": "Hyperbolic Poincare disk",
    "created": "2026-11-24",
    "family": "hyperbolic"
+  },
+  "ro": {
+   "label": "rosette tile-from-domain presets (n=2..8, <=8 colors)",
+   "created": "2026-12-04",
+   "family": "rosette"
+  },
+  "ph2": {
+   "label": "polyhedral spherical presets (<=12 colors)",
+   "created": "2026-12-04",
+   "family": "polyhedral"
+  },
+  "ax2": {
+   "label": "axial centered=false spherical presets (n=2..6, <=6 colors)",
+   "created": "2026-12-04",
+   "family": "axial"
   }
  },
  "mainByFamily": {
   "wp": "wpe2",
   "frieze": "fe",
-  "axial": "ax",
-  "polyhedral": "ph",
-  "hyperbolic": "hyp"
+  "axial": "ax2",
+  "polyhedral": "ph2",
+  "hyperbolic": "hyp",
+  "rosette": "ro"
  }
 }

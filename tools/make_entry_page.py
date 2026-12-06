@@ -680,10 +680,19 @@ if _preset_rel:
         '  <div class="live-foot"><span id="live-foot-hint">%s &middot; powered by SymmHub</span>'
         '<span>Change SymmHub URL in top-right <b>&#9881;</b> settings</span></div>\n'
         '</section>\n' % (''.join(_dtabs), _proj_switch,
-                          'Drag to rotate &middot; scroll to zoom' if IS_SPHERICAL
+                          'Drag to turn stereographic view &middot; scroll to zoom' if IS_SPHERICAL
                           else ('Drag to move in the hyperbolic disk &middot; scroll to zoom' if CURVED
                                 else 'Drag to pan &middot; scroll to zoom'))
     )
+
+# Detect whether the preset itself uses spherical projection (tools.transform.params.spherical.enabled)
+_preset_spherical = False
+if IS_SPHERICAL and _preset_rel:
+    try:
+        _pdoc = json.load(open(P.path(_preset_rel), encoding='utf-8'))
+        _preset_spherical = bool(_pdoc.get('params', {}).get('tools', {}).get('transform', {}).get('params', {}).get('spherical', {}).get('enabled'))
+    except Exception:
+        pass
 
 # Embedded live metadata JSON for js/entry.js
 live_json = json.dumps({
@@ -699,6 +708,7 @@ live_json = json.dumps({
     'one': ONE,
     'curved': CURVED,
     'spherical': IS_SPHERICAL,
+    'presetSpherical': _preset_spherical,
     **({'iterations': _iterations} if _iterations else {}),
 }, ensure_ascii=False)
 

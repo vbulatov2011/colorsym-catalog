@@ -22,6 +22,8 @@
             permIndex: 0,
             useOrbit: false,
             ui: mode === 'simple' ? 'simple' : '',
+            projection: cfg.spherical ? 'stereo' : undefined,
+            presetSpherical: !!cfg.presetSpherical,
           });
         });
       };

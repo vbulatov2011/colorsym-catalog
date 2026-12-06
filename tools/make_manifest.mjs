@@ -56,7 +56,7 @@ const { subgroupsData, subgroupStructure, permStringToArrays, WALLPAPER_NAMES,
         getPreset, fileStem } = await import(SUBLIB);
 const { iWallpaperGroup, resolveWallpaperDomainShape } =
   await import(SYMMHUB + '/lib/grouplib/WallpaperGroups.js');
-const { Group_Frieze, Group_Spherical, Group_KLM, Group_KLMN } =
+const { Group_Frieze, Group_Rosette, Group_Spherical, Group_KLM, Group_KLMN } =
   await import(SYMMHUB + '/lib/grouplib/grouplib.js');
 const { Group, ITransform, iPoint } = await import(SYMMHUB + '/lib/invlib/invlib.js');
 const { buildSubgroupDomain, classifyEuclidean, isometryToString, sameTransform } =
@@ -811,6 +811,191 @@ function sphericalAffineClasses(group, presentation, subgroups, maxIndex, spec){
   return { classOf, affineCountPerIndex };
 }
 
+function parseRosetteSpec(name){
+  let m;
+  if((m = String(name).match(/^\*(\d+)$/)) && Number(m[1]) >= 2) return { type: '*n', n: Number(m[1]) };
+  if((m = String(name).match(/^(\d+)$/)) && Number(m[1]) >= 2)   return { type: 'n',  n: Number(m[1]) };
+  throw new Error(`unrecognized rosette group '${name}' (expected n or *n with n >= 2, e.g. 4, *5)`);
+}
+
+function classifyRosetteSubgroup(domain){
+  // Exact classification of every finite Euclidean point group H <= O(2) from
+  // its 2x2 orthogonal matrix closure (|H| <= 120):
+  //   '1' (C1), '*' (D1 / single mirror), 'k' (Ck, k >= 2), '*k' (Dk, k >= 2).
+  const toO2 = it => {
+    const c1 = it.transform(iPoint([1, 0, 0, 0])).v;
+    const c2 = it.transform(iPoint([0, 1, 0, 0])).v;
+    return [[c1[0], c2[0]], [c1[1], c2[1]]];
+  };
+  const mul2 = (A, B) => [
+    [A[0][0]*B[0][0] + A[0][1]*B[1][0], A[0][0]*B[0][1] + A[0][1]*B[1][1]],
+    [A[1][0]*B[0][0] + A[1][1]*B[1][0], A[1][0]*B[0][1] + A[1][1]*B[1][1]],
+  ];
+  const tr2 = A => [[A[0][0], A[1][0]], [A[0][1], A[1][1]]];
+  const key2 = M => M.flat().map(v => (Math.abs(v) < 1e-4 ? 0 : v).toFixed(3)).join(',');
+  const ID2 = [[1, 0], [0, 1]];
+  const genMats = domain.generators.map(gi => toO2(domain.pairings[gi].itrans));
+  const steps = genMats.concat(genMats.map(tr2));
+  const seen = new Map([[key2(ID2), ID2]]);
+  const queue = [ID2];
+  while(queue.length && seen.size < 250){
+    const cur = queue.shift();
+    for(const g of steps){
+      const nxt = mul2(g, cur);
+      const k = key2(nxt);
+      if(!seen.has(k)){ seen.set(k, nxt); queue.push(nxt); }
+    }
+  }
+  const elems = [...seen.values()];
+  const N = elems.length;
+  const Npos = elems.filter(M => M[0][0]*M[1][1] - M[0][1]*M[1][0] > 0).length;
+  const refls = N - Npos;
+  if(Npos === 1){
+    if(N === 1) return '1';
+    if(refls === 1) return '*';
+    throw new Error(`unexpected rosette subgroup N=${N} N+=${Npos} refls=${refls}`);
+  }
+  if(refls === 0) return String(Npos);
+  if(refls === Npos) return `*${Npos}`;
+  throw new Error(`unexpected rosette subgroup N=${N} N+=${Npos} refls=${refls}`);
+}
+
+function rosetteAffineClasses(group, presentation, subgroups, maxIndex, spec){
+  // Exact Euclidean affine equivalence classes of subgroups of a rosette group G
+  // under conjugation by its normalizer N_{O(2)}(G) <= D_{2n}.
+  const genNames = presentation.gens.split(/\s+/);
+  const toO2 = it => {
+    const c1 = it.transform(iPoint([1, 0, 0, 0])).v;
+    const c2 = it.transform(iPoint([0, 1, 0, 0])).v;
+    return [[c1[0], c2[0]], [c1[1], c2[1]]];
+  };
+  const mul2 = (A, B) => [
+    [A[0][0]*B[0][0] + A[0][1]*B[1][0], A[0][0]*B[0][1] + A[0][1]*B[1][1]],
+    [A[1][0]*B[0][0] + A[1][1]*B[1][0], A[1][0]*B[0][1] + A[1][1]*B[1][1]],
+  ];
+  const tr2 = A => [[A[0][0], A[1][0]], [A[0][1], A[1][1]]];
+  const key2 = M => M.flat().map(v => (Math.abs(v) < 1e-4 ? 0 : v).toFixed(3)).join(',');
+  const ID2 = [[1, 0], [0, 1]];
+  const gens = group.transforms.map((t, k) => ({
+    name: genNames[k],
+    M: toO2(new ITransform(t.slice(), genNames[k])),
+  }));
+  const steps = gens.concat(gens.map(g => ({ name: g.name.toUpperCase(), M: tr2(g.M) })));
+
+  // Left-to-right word w -> M(w)
+  const byKey = new Map([[key2(ID2), { word: '', M: ID2 }]]);
+  const queue = [{ word: '', M: ID2 }];
+  while(queue.length && byKey.size < 250){
+    const cur = queue.shift();
+    for(const s of steps){
+      const M = mul2(s.M, cur.M);
+      const k = key2(M);
+      if(!byKey.has(k)){
+        const rec = { word: cur.word + s.name, M };
+        byKey.set(k, rec); queue.push(rec);
+      }
+    }
+  }
+
+  // Generate candidate normalizer D_{2n} <= O(2)
+  const th = Math.PI / spec.n;
+  const rot = [[Math.cos(th), -Math.sin(th)], [Math.sin(th), Math.cos(th)]];
+  const reflX = [[1, 0], [0, -1]];
+  const candMap = new Map([[key2(ID2), ID2]]);
+  const cq = [ID2];
+  const cSteps = [rot, tr2(rot), reflX];
+  while(cq.length && candMap.size < 250){
+    const cur = cq.shift();
+    for(const s of cSteps){
+      const nxt = mul2(s, cur);
+      const k = key2(nxt);
+      if(!candMap.has(k)){ candMap.set(k, nxt); cq.push(nxt); }
+    }
+  }
+
+  const autos = [];
+  const autoSeen = new Set();
+  for(const A of candMap.values()){
+    const Ainv = tr2(A);
+    const words = [];
+    let ok = true;
+    for(const g of gens){
+      const conj = mul2(A, mul2(g.M, Ainv));
+      const hit = byKey.get(key2(conj));
+      if(!hit){ ok = false; break; }
+      words.push(hit.word);
+    }
+    if(ok){
+      const key = words.join('|');
+      if(!autoSeen.has(key)){ autoSeen.add(key); autos.push(words); }
+    }
+  }
+
+  const invPerm = p => { const r = new Array(p.length); for(let i = 0; i < p.length; i++) r[p[i]] = i; return r; };
+  const evalWord = (perms, word) => {
+    const n = perms[0].length;
+    let cur = Array.from({ length: n }, (_, i) => i);
+    for(const ch of word){
+      const lower = ch.toLowerCase();
+      const gi = genNames.indexOf(lower);
+      const p = ch === lower ? perms[gi] : invPerm(perms[gi]);
+      cur = cur.map(x => p[x]);
+    }
+    return cur;
+  };
+  const sameAction = (P, Q) => {
+    const n = P[0].length;
+    for(let t0 = 0; t0 < n; t0++){
+      const phi = new Array(n).fill(-1);
+      phi[0] = t0;
+      const q = [0];
+      let ok = true;
+      while(q.length && ok){
+        const x = q.pop(), px = phi[x];
+        for(let g = 0; g < P.length; g++){
+          const nx = P[g][x], ny = Q[g][px];
+          if(phi[nx] === -1){ phi[nx] = ny; q.push(nx); }
+          else if(phi[nx] !== ny){ ok = false; break; }
+        }
+      }
+      if(ok) return true;
+    }
+    return false;
+  };
+
+  const parent = subgroups.map((_, i) => i);
+  const find = i => { while(parent[i] !== i){ parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+  const permsOf = subgroups.map(s => permStringToArrays(s.cosets));
+  for(let i = 0; i < subgroups.length; i++){
+    for(const words of autos){
+      const img = words.map(w => evalWord(permsOf[i], w));
+      for(let j = i + 1; j < subgroups.length; j++){
+        if(subgroups[j].index !== subgroups[i].index || subgroups[j].type !== subgroups[i].type) continue;
+        if(sameAction(img, permsOf[j])){
+          const a = find(i), b = find(j);
+          if(a !== b) parent[Math.max(a, b)] = Math.min(a, b);
+        }
+      }
+    }
+  }
+  const byRoot = new Map();
+  subgroups.forEach((s, i) => {
+    const r = find(i);
+    if(!byRoot.has(r)) byRoot.set(r, []);
+    byRoot.get(r).push(s);
+  });
+  const classOf = new Map();
+  const perIdx = new Array(maxIndex + 1).fill(0);
+  for(const members of byRoot.values()){
+    members.sort((a, b) => a.name < b.name ? -1 : 1);
+    const rep = members[0].name;
+    for(const s of members) classOf.set(s.name, rep);
+    if(members[0].index <= maxIndex) perIdx[members[0].index]++;
+  }
+  const affineCountPerIndex = perIdx.map((count, index) => ({ index, count })).filter(c => c.count);
+  return { classOf, affineCountPerIndex };
+}
+
 function parseSphericalSpec(name){
   const fixed = new Set(['*332', '332', '3*2', '*432', '432', '*532', '532']);
   if(fixed.has(name)) return { type: name, n: 2 };
@@ -1025,7 +1210,7 @@ const dirichletPreset = _optFlag('--dirichlet');
 const presetFile = _optFlag('--preset');
 const customOut = _optFlag('--out');
 const dryRun = _optFlag('--dry-run', false);
-const rawGroupName = _argv[0] || (famKey === 'frieze' ? '*22∞' : (famKey === 'axial' || famKey === 'spherical') ? '*224' : famKey === 'polyhedral' ? '*432' : famKey === 'hyperbolic' ? '*238' : '632');
+const rawGroupName = _argv[0] || (famKey === 'frieze' ? '*22∞' : famKey === 'rosette' ? '*6' : (famKey === 'axial' || famKey === 'spherical') ? '*224' : famKey === 'polyhedral' ? '*432' : famKey === 'hyperbolic' ? '*238' : '632');
 const groupName = famKey === 'frieze' ? (FRIEZE_ALIASES[rawGroupName] || rawGroupName) : rawGroupName;
 const presetDoc = presetFile ? JSON.parse(readFileSync(presetFile, 'utf8')) : null;
 const presetMaxIndex = (() => {
@@ -1037,14 +1222,15 @@ const presetMaxIndex = (() => {
 const maxIndex = Number(_argv[1] || presetMaxIndex || 6);
 
 const isWallpaper = famKey === 'wp';
-const isEuclidean = famKey === 'wp' || famKey === 'frieze';
+const isRosette = famKey === 'rosette';
+const isEuclidean = famKey === 'wp' || famKey === 'frieze' || isRosette;
 const isSpherical = famKey === 'axial' || famKey === 'spherical' || famKey === 'polyhedral';
 const isHyperbolic = famKey === 'hyperbolic';
 const outDir = customOut ? customOut
              : (FAMILIES[famKey] ? join(CAT, ...FAMILIES[famKey].dataDir.split('/'))
                                  : join(CAT, 'data', famKey));
 
-let presentation, data, group, sphericalSpec = null, hyperbolicSpec = null;
+let presentation, data, group, rosetteSpec = null, sphericalSpec = null, hyperbolicSpec = null;
 if(isWallpaper){
   if(domainShape){
     // the presentation of THIS domain: its pairing transforms are the generators
@@ -1060,6 +1246,13 @@ if(isWallpaper){
   }
 } else if(famKey === 'frieze'){
   const maker = new Group_Frieze({ type: groupName, a: GEOMETRY_A });
+  group = maker.getGroup();
+  presentation = maker.getPresentation();
+  data = subgroupsData({ name: groupName, gens: presentation.gens, relators: presentation.relators,
+                         maxIndex, generators: 'none' });
+} else if(isRosette){
+  rosetteSpec = parseRosetteSpec(groupName);
+  const maker = new Group_Rosette(rosetteSpec);
   group = maker.getGroup();
   presentation = maker.getPresentation();
   data = subgroupsData({ name: groupName, gens: presentation.gens, relators: presentation.relators,
@@ -1164,11 +1357,13 @@ for(const sub of data.subgroups){
     ? classifySubgroupType(perms, expandedRelators, st, refFingerprints)
     : (famKey === 'frieze' && domain
        ? { type: classifyFriezeSubgroup(domain) }
-       : (isSpherical && domain
-          ? { type: classifySphericalSubgroup(domain) }
-          : (isHyperbolic && hyperbolicSpec
-             ? { type: classifyHyperbolicOrbifold(hyperbolicSpec, cosets, presentation) }
-             : { type: sub.index === 1 ? groupName : 'sub' })));
+       : (isRosette && domain
+          ? { type: classifyRosetteSubgroup(domain) }
+          : (isSpherical && domain
+             ? { type: classifySphericalSubgroup(domain) }
+             : (isHyperbolic && hyperbolicSpec
+                ? { type: classifyHyperbolicOrbifold(hyperbolicSpec, cosets, presentation) }
+                : { type: sub.index === 1 ? groupName : 'sub' }))));
 
   const entry = {
     id: sub.subgroup,                    // sublib id: stable only within this file
@@ -1252,6 +1447,10 @@ if(frame){
   const res = friezeAffineClasses(group, presentation, subgroups, maxIndex);
   for(const s of subgroups) s.affineClass = res.classOf.get(s.name);
   affineCountPerIndex = res.affineCountPerIndex;
+} else if(isRosette && corr.ok){
+  const res = rosetteAffineClasses(group, presentation, subgroups, maxIndex, rosetteSpec);
+  for(const s of subgroups) s.affineClass = res.classOf.get(s.name);
+  affineCountPerIndex = res.affineCountPerIndex;
 } else if(isSpherical && corr.ok){
   const res = sphericalAffineClasses(group, presentation, subgroups, maxIndex, sphericalSpec);
   for(const s of subgroups) s.affineClass = res.classOf.get(s.name);
@@ -1268,7 +1467,7 @@ const manifest = {
     family: isWallpaper ? 'wallpaper' : famKey,
     gens: presentation.gens,
     relators: presentation.relators,
-    geometry: isEuclidean ? { a: GEOMETRY_A } : {},
+    geometry: (isWallpaper || famKey === 'frieze') ? { a: GEOMETRY_A } : {},
     ...(domainShape ? { domainShape } : {}),
     ...(dirichletInfo ? { dirichlet: dirichletInfo } : {}),
     geometryVerified: corr.ok,

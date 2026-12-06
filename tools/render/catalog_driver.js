@@ -210,6 +210,7 @@ export default function catalogDriver(api) {
             ]);
             mGroupLib = { ...sd, ...wp, Group: inv.Group, iPlane: inv.iPlane,
                           Group_Frieze: gl.Group_Frieze,
+                          Group_Rosette: gl.Group_Rosette,
                           Group_Spherical: gl.Group_Spherical,
                           Group_KLM: gl.Group_KLM,
                           Group_KLMN: gl.Group_KLMN,
@@ -238,6 +239,9 @@ export default function catalogDriver(api) {
         }
         if (gt === 'Frieze' || cls === 'Group_Frieze') {
             return new lib.Group_Frieze({ type: gp.type, a: gp.a }).getGroup();
+        }
+        if (gt === 'Rosette' || cls === 'Group_Rosette') {
+            return new lib.Group_Rosette({ type: gp.type, n: gp.n }).getGroup();
         }
         if (gt === 'Spherical' || cls === 'Group_Spherical') {
             return new lib.Group_Spherical({
@@ -479,13 +483,28 @@ export default function catalogDriver(api) {
         let planes = fd;
         let verts = collectVerts(planes);
         let unbounded = false;
+        let unboundedKind = null;
         if (verts.length < 3) {
             unbounded = true;
-            // Extend far past the visible frame so vertical walls run off-canvas cleanly
-            // without showing artificial horizontal caps inside the frame.
-            const CLIP_Y = 12.0;
-            planes = fd.concat([lib.iPlane([0, 1, 0, CLIP_Y]), lib.iPlane([0, -1, 0, CLIP_Y])]);
-            verts = collectVerts(planes);
+            const isRosetteWedge = fd.length > 0 && fd.every(sp => Math.abs(sp.v[3]) < 1e-6);
+            if (isRosetteWedge) {
+                unboundedKind = 'rosette';
+                const CLIP_R = 12.0;
+                planes = fd.concat([
+                    lib.iPlane([ 1,  0, 0, CLIP_R]),
+                    lib.iPlane([-1,  0, 0, CLIP_R]),
+                    lib.iPlane([ 0,  1, 0, CLIP_R]),
+                    lib.iPlane([ 0, -1, 0, CLIP_R]),
+                ]);
+                verts = collectVerts(planes);
+            } else {
+                unboundedKind = 'strip';
+                // Extend far past the visible frame so vertical walls run off-canvas cleanly
+                // without showing artificial horizontal caps inside the frame.
+                const CLIP_Y = 12.0;
+                planes = fd.concat([lib.iPlane([0, 1, 0, CLIP_Y]), lib.iPlane([0, -1, 0, CLIP_Y])]);
+                verts = collectVerts(planes);
+            }
         }
         const cx = verts.reduce((s2, v) => s2 + v[0], 0) / verts.length;
         const cy = verts.reduce((s2, v) => s2 + v[1], 0) / verts.length;
@@ -518,7 +537,13 @@ export default function catalogDriver(api) {
         const xs = cells.flatMap(c => c.poly.map(q => q[0]));
         const ys = cells.flatMap(c => c.poly.map(q => q[1]));
         let bbox, center, diam, fdCentroid;
-        if (unbounded) {
+        if (unbounded && unboundedKind === 'rosette') {
+            const rDir = Math.hypot(cx, cy) > 1e-6 ? [cx / Math.hypot(cx, cy), cy / Math.hypot(cx, cy)] : [1, 0];
+            bbox = { x0: -1, x1: 1, y0: -1, y1: 1 };
+            fdCentroid = [0.55 * rDir[0], 0.55 * rDir[1]];
+            center = fdCentroid;
+            diam = 2.0;
+        } else if (unbounded) {
             // Keep anchor / bbox / diam on the visible strip band (y in [0, 0.5] or [-0.5, 0.5])
             // so motion glyphs (f_k, g_k) and hTranslates stay centered on the frieze.
             const hasY0 = fd.some(sp => Math.abs(sp.v[0]) < 1e-6 && Math.abs(sp.v[1] + 1) < 1e-6 && Math.abs(sp.v[3]) < 1e-6);
@@ -551,7 +576,12 @@ export default function catalogDriver(api) {
 
     /** H-translates whose copy of the domain touches a disc of radius R */
     function hTranslates(geo, R) {
-        const key = t => geo.apply(t, geo.center).map(v => v.toFixed(5)).join(',');
+        const P0 = [geo.center[0] + 0.1234, geo.center[1] + 0.0567];
+        const P1 = [geo.center[0] - 0.0721, geo.center[1] + 0.1618];
+        const key = t => {
+            const a = geo.apply(t, P0), b = geo.apply(t, P1);
+            return [a[0], a[1], b[0], b[1]].map(v => v.toFixed(5)).join(',');
+        };
         const id = geo.Identity();
         let frontier = [id];
         const seen = new Map([[key(id), id]]);
@@ -666,6 +696,26 @@ export default function catalogDriver(api) {
         } else if (cls.type === 'translation') {
             const a = W(anchor);
             const b = W([anchor[0] + cls.translation[0], anchor[1] + cls.translation[1]]);
+            ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+            head(b, Math.atan2(b[1] - a[1], b[0] - a[0]));
+        } else if (cls.type === 'reflection') {
+            const img = geo.apply(cell.itrans, anchor);
+            const a = W(anchor), b = W(img);
+            const m0 = W(cls.axis.point);
+            const m1 = W([cls.axis.point[0] + cls.axis.dir[0], cls.axis.point[1] + cls.axis.dir[1]]);
+            const dx = m1[0] - m0[0], dy = m1[1] - m0[1], len = Math.hypot(dx, dy) || 1;
+            const ux = dx / len, uy = dy / len;
+            const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+            const span = Math.max(48, Math.hypot(b[0] - a[0], b[1] - a[1]) * 0.75);
+            ctx.save();
+            ctx.setLineDash([7, 5]);
+            ctx.lineWidth = Math.max(2, o.width * 0.7);
+            ctx.beginPath();
+            ctx.moveTo(mid[0] - ux * span, mid[1] - uy * span);
+            ctx.lineTo(mid[0] + ux * span, mid[1] + uy * span);
+            ctx.stroke();
+            ctx.restore();
+            ctx.beginPath(); ctx.arc(a[0], a[1], o.width, 0, 2 * Math.PI); ctx.fill();
             ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
             head(b, Math.atan2(b[1] - a[1], b[0] - a[0]));
         } else if (cls.type === 'identity') {
@@ -935,7 +985,7 @@ export default function catalogDriver(api) {
         const sym = api.getParams().symmetry;
         const gp = sym.group.params, dc = sym.dirichlet || {};
         const zoom = view.zoom, cx = view.centerX || 0, cy = view.centerY || 0;
-        const cacheKey = JSON.stringify([sym.groupType, gp.type, gp.a, gp.b, gp.c, gp.angle_a, gp.angle_b,
+        const cacheKey = JSON.stringify([sym.groupType, gp.type, gp.n, gp.a, gp.b, gp.c, gp.angle_a, gp.angle_b,
                                          gp.domainShape, dc.enabled ? [dc.baseX, dc.baseY, dc.words] : null,
                                          cosets, zoom, cx, cy]);
         if (symCache.has(cacheKey)) return symCache.get(cacheKey);
@@ -952,7 +1002,7 @@ export default function catalogDriver(api) {
         const P = (t, x, y) => { const v = t.transform(inv.iPoint([x, y, 0, 0])).v; return [v[0], v[1]]; };
         const moves = t => { const q = P(t, cx, cy); return Math.hypot(q[0] - cx, q[1] - cy); };
         const half = 1 / zoom, reach = half * Math.SQRT2;
-        const step = Math.max(...gens.map(moves));
+        const step = gens.length ? Math.max(...gens.map(moves)) : 0;
         const bound = 2 * reach + 2 * step + 1e-6;
 
         // breadth first over the elements within the bound, told apart by

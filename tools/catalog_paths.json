@@ -32,6 +32,13 @@
    "presetsDir": "presets/frieze",
    "metaFile": "data/frieze/family.json"
   },
+  "rosette": {
+   "familyDir": "rosette",
+   "dataDir": "data/rosette",
+   "jobsDir": "jobs_rosette",
+   "presetsDir": "presets/rosette",
+   "metaFile": "data/rosette/family.json"
+  },
   "axial": {
    "familyDir": "axial",
    "dataDir": "data/axial",

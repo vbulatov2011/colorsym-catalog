@@ -1,0 +1,103 @@
+{
+ "format": "colorsym-catalog-index",
+ "groups": [
+  {
+   "name": "2",
+   "stem": "2",
+   "file": "2.json",
+   "maxIndex": 8,
+   "totalCount": 2
+  },
+  {
+   "name": "3",
+   "stem": "3",
+   "file": "3.json",
+   "maxIndex": 8,
+   "totalCount": 2
+  },
+  {
+   "name": "4",
+   "stem": "4",
+   "file": "4.json",
+   "maxIndex": 8,
+   "totalCount": 3
+  },
+  {
+   "name": "5",
+   "stem": "5",
+   "file": "5.json",
+   "maxIndex": 8,
+   "totalCount": 2
+  },
+  {
+   "name": "6",
+   "stem": "6",
+   "file": "6.json",
+   "maxIndex": 8,
+   "totalCount": 4
+  },
+  {
+   "name": "7",
+   "stem": "7",
+   "file": "7.json",
+   "maxIndex": 8,
+   "totalCount": 2
+  },
+  {
+   "name": "8",
+   "stem": "8",
+   "file": "8.json",
+   "maxIndex": 8,
+   "totalCount": 4
+  },
+  {
+   "name": "*2",
+   "stem": "s2",
+   "file": "s2.json",
+   "maxIndex": 8,
+   "totalCount": 5
+  },
+  {
+   "name": "*3",
+   "stem": "s3",
+   "file": "s3.json",
+   "maxIndex": 8,
+   "totalCount": 4
+  },
+  {
+   "name": "*4",
+   "stem": "s4",
+   "file": "s4.json",
+   "maxIndex": 8,
+   "totalCount": 8
+  },
+  {
+   "name": "*5",
+   "stem": "s5",
+   "file": "s5.json",
+   "maxIndex": 8,
+   "totalCount": 3
+  },
+  {
+   "name": "*6",
+   "stem": "s6",
+   "file": "s6.json",
+   "maxIndex": 8,
+   "totalCount": 9
+  },
+  {
+   "name": "*7",
+   "stem": "s7",
+   "file": "s7.json",
+   "maxIndex": 8,
+   "totalCount": 3
+  },
+  {
+   "name": "*8",
+   "stem": "s8",
+   "file": "s8.json",
+   "maxIndex": 8,
+   "totalCount": 10
+  }
+ ]
+}

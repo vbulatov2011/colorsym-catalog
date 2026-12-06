@@ -1,0 +1,312 @@
+{
+ "format": "colorsym-catalog-manifest",
+ "version": 3,
+ "group": {
+  "name": "7",
+  "stem": "7",
+  "family": "rosette",
+  "gens": "a b",
+  "relators": "a*b, b^7",
+  "geometry": {},
+  "geometryVerified": true
+ },
+ "maxIndex": 8,
+ "totalCount": 2,
+ "countPerIndex": [
+  {
+   "index": 1,
+   "count": 1
+  },
+  {
+   "index": 7,
+   "count": 1
+  }
+ ],
+ "affineCountPerIndex": [
+  {
+   "index": 1,
+   "count": 1
+  },
+  {
+   "index": 7,
+   "count": 1
+  }
+ ],
+ "subgroups": [
+  {
+   "id": "7.1.1",
+   "index": 1,
+   "type": "7",
+   "normal": true,
+   "placements": 1,
+   "cosets": "a a",
+   "orders": [
+    7
+   ],
+   "abelianization": "Z^0 + Z/7",
+   "colorAction": [
+    {
+     "generator": "a",
+     "perm": [
+      0
+     ],
+     "cycles": "e"
+    },
+    {
+     "generator": "b",
+     "perm": [
+      0
+     ],
+     "cycles": "e"
+    }
+   ],
+   "orbitReps": [
+    {
+     "word": "e",
+     "isometry": {
+      "type": "identity"
+     },
+     "text": "identity"
+    }
+   ],
+   "transversal": [
+    {
+     "word": "e",
+     "isometry": {
+      "type": "identity"
+     },
+     "text": "identity"
+    }
+   ],
+   "simplyConnected": true,
+   "hGenerators": [
+    {
+     "word": "a",
+     "isometry": {
+      "type": "rotation",
+      "angle": -0.8975979010256552,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by -0.2857*PI about (0,0)"
+    }
+   ],
+   "sideCounts": {
+    "boundary": 2,
+    "interior": 0
+   },
+   "name": "7/7[1]",
+   "affineClass": "7/7[1]"
+  },
+  {
+   "id": "7.7.1",
+   "index": 7,
+   "type": "1",
+   "normal": true,
+   "placements": 1,
+   "cosets": "bdafcge caebgdf",
+   "orders": [],
+   "abelianization": "Z^0",
+   "colorAction": [
+    {
+     "generator": "a",
+     "perm": [
+      1,
+      3,
+      0,
+      5,
+      2,
+      6,
+      4
+     ],
+     "cycles": "(0 1 3 5 6 4 2)"
+    },
+    {
+     "generator": "b",
+     "perm": [
+      2,
+      0,
+      4,
+      1,
+      6,
+      3,
+      5
+     ],
+     "cycles": "(0 2 4 6 5 3 1)"
+    }
+   ],
+   "orbitReps": [
+    {
+     "word": "e",
+     "isometry": {
+      "type": "identity"
+     },
+     "text": "identity"
+    },
+    {
+     "word": "A",
+     "isometry": {
+      "type": "rotation",
+      "angle": 0.8975979010256552,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by 0.2857*PI about (0,0)"
+    },
+    {
+     "word": "a",
+     "isometry": {
+      "type": "rotation",
+      "angle": -0.8975979010256552,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by -0.2857*PI about (0,0)"
+    },
+    {
+     "word": "AA",
+     "isometry": {
+      "type": "rotation",
+      "angle": 1.7951958020513106,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by 0.5714*PI about (0,0)"
+    },
+    {
+     "word": "aa",
+     "isometry": {
+      "type": "rotation",
+      "angle": -1.7951958020513106,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by -0.5714*PI about (0,0)"
+    },
+    {
+     "word": "AAA",
+     "isometry": {
+      "type": "rotation",
+      "angle": 2.6927937030769655,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by 0.8571*PI about (0,0)"
+    },
+    {
+     "word": "aaa",
+     "isometry": {
+      "type": "rotation",
+      "angle": -2.6927937030769655,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by -0.8571*PI about (0,0)"
+    }
+   ],
+   "transversal": [
+    {
+     "word": "e",
+     "isometry": {
+      "type": "identity"
+     },
+     "text": "identity"
+    },
+    {
+     "word": "a",
+     "isometry": {
+      "type": "rotation",
+      "angle": -0.8975979010256552,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by -0.2857*PI about (0,0)"
+    },
+    {
+     "word": "A",
+     "isometry": {
+      "type": "rotation",
+      "angle": 0.8975979010256552,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by 0.2857*PI about (0,0)"
+    },
+    {
+     "word": "aa",
+     "isometry": {
+      "type": "rotation",
+      "angle": -1.7951958020513106,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by -0.5714*PI about (0,0)"
+    },
+    {
+     "word": "AA",
+     "isometry": {
+      "type": "rotation",
+      "angle": 1.7951958020513106,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by 0.5714*PI about (0,0)"
+    },
+    {
+     "word": "aaa",
+     "isometry": {
+      "type": "rotation",
+      "angle": -2.6927937030769655,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by -0.8571*PI about (0,0)"
+    },
+    {
+     "word": "AAA",
+     "isometry": {
+      "type": "rotation",
+      "angle": 2.6927937030769655,
+      "center": [
+       0,
+       0
+      ]
+     },
+     "text": "rotation by 0.8571*PI about (0,0)"
+    }
+   ],
+   "simplyConnected": false,
+   "hGenerators": [],
+   "sideCounts": {
+    "boundary": 0,
+    "interior": 14
+   },
+   "name": "7/1[7]",
+   "affineClass": "7/1[7]"
+  }
+ ]
+}

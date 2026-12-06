@@ -141,11 +141,12 @@ async function run() {
   await mkdir(jsOutDir, { recursive: true });
   await mkdir(workersOutDir, { recursive: true });
 
-  // 1. Main SymDraw apps (code-split ESM: 4 tiny entries + 1 shared core chunk with inlined SVG icons)
+  // 1. Main SymDraw apps (code-split ESM: 5 tiny entries + 1 shared core chunk with inlined SVG icons)
   const mainResult = await esbuild.build({
     entryPoints: {
       symdraw_wp:        resolve(stageDir, 'apps', 'symdraw', 'js', 'symdraw_wp.js'),
       symdraw_frieze:    resolve(stageDir, 'apps', 'symdraw', 'js', 'symdraw_frieze.js'),
+      symdraw_rosette:   resolve(stageDir, 'apps', 'symdraw', 'js', 'symdraw_rosette.js'),
       symdraw_spherical: resolve(stageDir, 'apps', 'symdraw', 'js', 'symdraw_spherical.js'),
       symdraw_klm:       resolve(stageDir, 'apps', 'symdraw', 'js', 'symdraw_klm.js'),
     },

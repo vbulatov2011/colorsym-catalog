@@ -567,6 +567,9 @@ def _intro_landing_page(fam_summaries):
         ('frieze/oooo/6/oooo-oooo-6/index.html',
          'frieze/oooo/6/oooo-oooo-6/gen/oooo-oooo-6.1.webp',
          'Frieze · ∞∞/∞∞[6]', 'wide'),
+        ('rosette/s5/5/s5-s-5/index.html',
+         'rosette/s5/5/s5-s-5/gen/s5-s-5.1.webp',
+         'Rosette · *5/*[5]', ''),
         ('axial/s33/3/s33-s-3/index.html',
          'axial/s33/3/s33-s-3/gen/s33-s-3.1.webp',
          'Axial · *33/*[3]', ''),
@@ -641,7 +644,7 @@ def _intro_landing_page(fam_summaries):
       <span><b>%(npat)d</b> rendered patterns</span>
     </div>
   </div>
-  <div class="mosaic" aria-label="Sample color patterns across five geometries">
+  <div class="mosaic" aria-label="Sample color patterns across symmetry families">
     %(mosaic)s
   </div>
 </div>
@@ -763,6 +766,14 @@ for name, g in groups.items():
     root = '../'
     sroot = _site(root, None)
     hm = HM.get(name, '')
+    _is_sph = (FMETA.get('geometry') == 'spherical')
+    _preset_sph = False
+    if _is_sph and g['preset']:
+        try:
+            _pdoc = json.load(open(P.path(g['preset']), encoding='utf-8'))
+            _preset_sph = bool(_pdoc.get('params', {}).get('tools', {}).get('transform', {}).get('params', {}).get('spherical', {}).get('enabled'))
+        except Exception:
+            pass
     live_payload = json.dumps({
         'app': LIVE_SYMDRAW,
         'layer': LIVE_LAYER,
@@ -770,6 +781,8 @@ for name, g in groups.items():
         'siteRoot': sroot,
         'name': name,
         'trivial': g['trivial'],
+        'spherical': _is_sph,
+        'presetSpherical': _preset_sph,
     }, ensure_ascii=False).replace('</', '<\\/')
     hero_img = ('<img src="gen/group.webp" alt="%s">' % disp(name)) if g['thumb'] else ''
     _ico_explore = (

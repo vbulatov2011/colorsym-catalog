@@ -1,0 +1,70 @@
+{
+ "id": "rosette",
+ "title": "Rosette groups",
+ "shortTitle": "Rosette",
+ "groupSingular": "rosette group",
+ "groupPlural": "rosette groups",
+ "geometry": "euclidean-rosette",
+ "spaceNoun": "the plane",
+ "heroGroup": "*6",
+ "colorRange": [
+  2,
+  8
+ ],
+ "hasAffineClasses": true,
+ "sparse": true,
+ "unbounded": true,
+ "defaultPresetSet": "ro",
+ "defaultPresetPrefix": "ro-",
+ "renderIterations": {
+  "default": 40
+ },
+ "liveApp": {
+  "symdraw": "/apps/symdraw/symdraw_rosette.html",
+  "layer": "drawing"
+ },
+ "description": "The Euclidean cyclic (n) and dihedral (*n) rosette point groups for n = 2..8 (14 groups) and their finite-index colorings up to 8 colors.",
+ "altNamesLabel": "Schoenflies",
+ "altNames": {
+  "2": "C2",
+  "*2": "D2",
+  "3": "C3",
+  "*3": "D3",
+  "4": "C4",
+  "*4": "D4",
+  "5": "C5",
+  "*5": "D5",
+  "6": "C6",
+  "*6": "D6",
+  "7": "C7",
+  "*7": "D7",
+  "8": "C8",
+  "*8": "D8"
+ },
+ "sections": [
+  {
+   "title": "Cyclic rosettes (n)",
+   "groups": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ]
+  },
+  {
+   "title": "Dihedral rosettes (*n)",
+   "groups": [
+    "*2",
+    "*3",
+    "*4",
+    "*5",
+    "*6",
+    "*7",
+    "*8"
+   ]
+  }
+ ]
+}

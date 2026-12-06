@@ -1,0 +1,16 @@
+{
+ "name": "ph2",
+ "label": "polyhedral spherical presets (<=12 colors)",
+ "created": "2026-12-04",
+ "family": "polyhedral",
+ "set": "ph2",
+ "presets": {
+  "332": "presets/polyhedral/ph2/ph2-332.json",
+  "3*2": "presets/polyhedral/ph2/ph2-3s2.json",
+  "*332": "presets/polyhedral/ph2/ph2-s332.json",
+  "432": "presets/polyhedral/ph2/ph2-432.json",
+  "*432": "presets/polyhedral/ph2/ph2-s432.json",
+  "532": "presets/polyhedral/ph2/ph2-532.json",
+  "*532": "presets/polyhedral/ph2/ph2-s532.json"
+ }
+}

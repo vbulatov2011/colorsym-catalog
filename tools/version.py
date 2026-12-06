@@ -171,7 +171,7 @@ def cmd_new(args):
         if name_g in given:
             presets[name_g] = given[name_g]
             continue
-        pat = re.compile(r'[A-Za-z0-9]+-%s\.json' % re.escape(spelling(name_g)))
+        pat = re.compile(r'[A-Za-z0-9_]+[-_]%s\.json' % re.escape(spelling(name_g)))
         hits = sorted((f for f in files if pat.fullmatch(f)),
                       key=lambda f: os.path.getmtime(P.path(set_dir, f)))
         if not hits:
@@ -363,6 +363,7 @@ def checks(stems):
     import numpy as np
     from PIL import Image
     unbounded_y = bool((P.family_meta() or {}).get('unboundedY'))
+    unbounded = bool((P.family_meta() or {}).get('unbounded'))
     off, odd = [], []
     for s in stems:
         pats = {}
@@ -371,7 +372,7 @@ def checks(stems):
                 continue                 # the group's own gen/
             entry = os.path.basename(os.path.dirname(d))
             f = os.path.join(d, 'sub_domain.webp')
-            if os.path.exists(f):
+            if (not unbounded) and os.path.exists(f):
                 a = np.asarray(Image.open(f).convert('RGBA'))[..., 3] > 20
                 ys, xs = np.nonzero(a)
                 h, w = a.shape

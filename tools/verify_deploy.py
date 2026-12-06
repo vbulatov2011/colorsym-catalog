@@ -11,7 +11,7 @@ Checks:
      both the SymDraw app HTML inside symmhub/ and the preset JSON exist.
   4. 100% of local href / src links across ALL HTML files resolve to existing files inside dist.
   5. 100% of SymDraw Samples presets (.json + .json.png) referenced by symdraw_*.js exist.
-  6. 100% of ES module relative imports from the 4 SymDraw apps and 3 Web Workers exist.
+  6. 100% of ES module relative imports from the 5 SymDraw apps and 3 Web Workers exist.
   7. Prints exact GoDaddy resource budget (files, dirs, inodes, MB by section).
 
 Usage:
@@ -183,7 +183,7 @@ def check_deploy(root):
     # 5. Check SymDraw sample presets (.json + .json.png)
     sd_dir = os.path.join(root, 'symmhub', 'apps', 'symdraw')
     sample_checked = 0
-    for vkey in ('wp', 'frieze', 'spherical', 'klm'):
+    for vkey in ('wp', 'frieze', 'rosette', 'spherical', 'klm'):
         pfile = os.path.join(sd_dir, 'js', f'presets_{vkey}.js')
         sfile = os.path.join(sd_dir, 'js', f'symdraw_{vkey}.js')
         if not os.path.isfile(pfile) or not os.path.isfile(sfile):
@@ -210,11 +210,12 @@ def check_deploy(root):
                 if not os.path.isfile(fp_png):
                     err(f'SymDraw {vkey} sample missing PNG thumb: {rel_json}.png')
 
-    # 6. Trace ES module imports from all 4 SymDraw apps, gallery, and 3 Web Workers
+    # 6. Trace ES module imports from all 5 SymDraw apps, gallery, and 3 Web Workers
     sh_root = os.path.join(root, 'symmhub')
     js_entries = [
         'apps/symdraw/js/symdraw_wp.js',
         'apps/symdraw/js/symdraw_frieze.js',
+        'apps/symdraw/js/symdraw_rosette.js',
         'apps/symdraw/js/symdraw_spherical.js',
         'apps/symdraw/js/symdraw_klm.js',
         'apps/symdraw/js/gallery.js',
