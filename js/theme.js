@@ -177,11 +177,12 @@
     if (opt.iterations) {
       hashObj.params = { symmetry: { options: { iterations: opt.iterations } } };
     }
+    var isExplore = opt.ui === 'simple' || opt.ui === 'bare';
     if (opt.projection === 'sphere' || opt.projection === 'stereo') {
       hashObj.params = hashObj.params || {};
       var isSphere = opt.projection === 'sphere';
       var trPatch = {
-        mode: 'spherical',
+        mode: (isSphere || !isExplore) ? 'spherical' : 'euclidean',
         inversive: { enabled: true },
         spherical: { enabled: isSphere },
       };
@@ -194,7 +195,7 @@
     } else if (/symdraw_spherical\.html$/i.test(appPath)) {
       hashObj.params = hashObj.params || {};
       var sphPatch = {
-        mode: 'spherical',
+        mode: isExplore ? 'euclidean' : 'spherical',
         inversive: { enabled: true },
         spherical: { enabled: false },
       };

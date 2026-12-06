@@ -1,0 +1,733 @@
+{
+    "name": "ro-s2",
+    "appInfo": {
+        "appName": "SymRenderer.Group_Rosette.PatternDrawing.InversiveNavigator_v1",
+        "fileFormatRelease": 1
+    },
+    "params": {
+        "files": {},
+        "display": {
+            "backgroundColor": "#FFFFFF00"
+        },
+        "recording": {
+            "animTime": 0,
+            "animSpeed": 1,
+            "startFrame": 0,
+            "endFrame": 100,
+            "currentFrame": 0
+        },
+        "pattern": {
+            "patternParams": {
+                "className": "PatternDrawing",
+                "params": {
+                    "id": "drawing1",
+                    "resolution": "1024",
+                    "useCrown": false,
+                    "sprites": true,
+                    "spriteResolution": "1024",
+                    "layer": "layer1",
+                    "style": {
+                        "stroked": true,
+                        "stroke": "#20304a",
+                        "strokeOpacity": 1,
+                        "width": 0.0009336832971076544,
+                        "filled": true,
+                        "fill": "#000000",
+                        "fillOpacity": 1,
+                        "fillRule": "nonzero",
+                        "cap": "round",
+                        "join": "round",
+                        "snap": true,
+                        "fitCurves": false,
+                        "geometry": true,
+                        "incremental": false,
+                        "keepInCell": true,
+                        "geodesic": false,
+                        "curvedTiles": true
+                    },
+                    "layers": {
+                        "className": "ObjArray",
+                        "params": {
+                            "id": "layers",
+                            "children": [
+                                {
+                                    "className": "DrawingLayer",
+                                    "params": {
+                                        "id": "layer1",
+                                        "enabled": true,
+                                        "locked": false,
+                                        "opacity": 1,
+                                        "items": [
+                                            {
+                                                "type": "path",
+                                                "id": "tile_fd",
+                                                "closed": true,
+                                                "points": [
+                                                    0,
+                                                    0,
+                                                    1.2388956748951714,
+                                                    0,
+                                                    1.2031055210413266,
+                                                    0.009779816988975473,
+                                                    1.1677339848532162,
+                                                    0.023379454839273298,
+                                                    1.0980038258663138,
+                                                    0.06095474406800842,
+                                                    1.0292193187186967,
+                                                    0.11055896957455016,
+                                                    0.960894584194596,
+                                                    0.1700252332472434,
+                                                    0.8925437430782432,
+                                                    0.2371866369744329,
+                                                    0.8236809161538704,
+                                                    0.30987628264446354,
+                                                    0.6824757880179908,
+                                                    0.4631727073664274,
+                                                    0.6091617283749474,
+                                                    0.5394456901950504,
+                                                    0.5333921660608105,
+                                                    0.6125793225198937,
+                                                    0.45468122185981186,
+                                                    0.6804067062293022,
+                                                    0.37254301655618305,
+                                                    0.7407609432116208,
+                                                    0.28649167093415584,
+                                                    0.7914751353551943,
+                                                    0.19604130577796178,
+                                                    0.8303823845483674,
+                                                    0.14901465361962463,
+                                                    0.8447312498786615,
+                                                    0.10070604187183263,
+                                                    0.8553157926794851,
+                                                    0.05105473563261479,
+                                                    0.861865150686881,
+                                                    5.291138308298817e-17,
+                                                    0.8641084616368921
+                                                ],
+                                                "style": {
+                                                    "stroke": {
+                                                        "rgba": [
+                                                            0.12549019607843137,
+                                                            0.18823529411764706,
+                                                            0.2901960784313726,
+                                                            1
+                                                        ]
+                                                    },
+                                                    "strokeWidth": 0.015,
+                                                    "lineCap": "round",
+                                                    "lineJoin": "round",
+                                                    "fill": {
+                                                        "rgba": [
+                                                            1,
+                                                            1,
+                                                            1,
+                                                            1
+                                                        ]
+                                                    },
+                                                    "opacity": 1
+                                                },
+                                                "nodes": [
+                                                    {
+                                                        "p": [
+                                                            0,
+                                                            0
+                                                        ],
+                                                        "h1": null,
+                                                        "h2": null
+                                                    },
+                                                    {
+                                                        "p": [
+                                                            1.2388956748951714,
+                                                            0
+                                                        ],
+                                                        "h1": null,
+                                                        "h2": [
+                                                            0.8546854599187919,
+                                                            0.0829826041279502
+                                                        ]
+                                                    },
+                                                    {
+                                                        "p": [
+                                                            5.291138308298817e-17,
+                                                            0.8641084616368921
+                                                        ],
+                                                        "h1": [
+                                                            0.5522847498307933,
+                                                            0.8641084616368921
+                                                        ],
+                                                        "h2": null
+                                                    }
+                                                ],
+                                                "tile": {
+                                                    "edges": [
+                                                        {
+                                                            "count": 1,
+                                                            "pair": null,
+                                                            "word": "a",
+                                                            "reversed": false,
+                                                            "locked": true
+                                                        },
+                                                        {
+                                                            "count": 1,
+                                                            "pair": null,
+                                                            "word": null,
+                                                            "reversed": false,
+                                                            "locked": false
+                                                        },
+                                                        {
+                                                            "count": 1,
+                                                            "pair": null,
+                                                            "word": "b",
+                                                            "reversed": false,
+                                                            "locked": true
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "type": "path",
+                                                "id": "p9",
+                                                "closed": true,
+                                                "points": [
+                                                    0.4486965304020687,
+                                                    0.31611028554297,
+                                                    0.4611385475430851,
+                                                    0.3055452840302446,
+                                                    0.4724596125601326,
+                                                    0.2938997482030575,
+                                                    0.4921111481019979,
+                                                    0.2676908603449367,
+                                                    0.5083956607870183,
+                                                    0.23813119544788508,
+                                                    0.5220576743745473,
+                                                    0.20586832699118002,
+                                                    0.5338417126239388,
+                                                    0.1715498284540989,
+                                                    0.5444922992945462,
+                                                    0.1358232733159192,
+                                                    0.5653712129368242,
+                                                    0.06273628715337354,
+                                                    0.5744837880235869,
+                                                    0.09614075510523953,
+                                                    0.5798467361533359,
+                                                    0.1321618485071562,
+                                                    0.5816587688189266,
+                                                    0.17000530668511216,
+                                                    0.5801185975132147,
+                                                    0.208876868965096,
+                                                    0.5754249337290557,
+                                                    0.24798227467309628,
+                                                    0.5677764889593051,
+                                                    0.28652726313510163,
+                                                    0.5573719746968182,
+                                                    0.3237175736771007,
+                                                    0.544410102434451,
+                                                    0.35875894562508204,
+                                                    0.5290895836650586,
+                                                    0.3908571183050343,
+                                                    0.5116091298814966,
+                                                    0.41921783104294597,
+                                                    0.4921674525766206,
+                                                    0.4430468231648057,
+                                                    0.47096326324328597,
+                                                    0.4615498339966021,
+                                                    0.4597623239074641,
+                                                    0.46855588996809805,
+                                                    0.44819527337434834,
+                                                    0.4739326028643238,
+                                                    0.4362869505805457,
+                                                    0.4775806901010281,
+                                                    0.42406219446266313,
+                                                    0.4794008690939594,
+                                                    0.41154584395730753,
+                                                    0.4792938572588663,
+                                                    0.3987627380010859,
+                                                    0.4771603720114974,
+                                                    0.38573771553060515,
+                                                    0.4729011307676012,
+                                                    0.37249561548247223,
+                                                    0.46641685094292645,
+                                                    0.3551902653654024,
+                                                    0.45585763959895326,
+                                                    0.34167332066096356,
+                                                    0.44313230499219214,
+                                                    0.3319144605092702,
+                                                    0.42854393463865914,
+                                                    0.3258833640504367,
+                                                    0.41239561605437014,
+                                                    0.32354971042457753,
+                                                    0.39499043675534123,
+                                                    0.32488317877180717,
+                                                    0.37663148425758836,
+                                                    0.32985344823224,
+                                                    0.35762184607712755,
+                                                    0.3384301979459905,
+                                                    0.3382646097299748,
+                                                    0.35435298123497905,
+                                                    0.31666803075197425,
+                                                    0.3715547744431747,
+                                                    0.3001688695425646,
+                                                    0.38909043093497697,
+                                                    0.2889080298538254,
+                                                    0.4060148040747853,
+                                                    0.28302641543783613,
+                                                    0.4213827472269992,
+                                                    0.28266493004667637,
+                                                    0.428187699234133,
+                                                    0.28459826815793243,
+                                                    0.43424911375601805,
+                                                    0.2879644774324258,
+                                                    0.4394488474632041,
+                                                    0.2927811708391662,
+                                                    0.44366875702624137,
+                                                    0.2990659613471638,
+                                                    0.4467906991156796,
+                                                    0.30683646192542835
+                                                ],
+                                                "style": {
+                                                    "stroke": {
+                                                        "rgba": [
+                                                            0.12549019607843137,
+                                                            0.18823529411764706,
+                                                            0.2901960784313726,
+                                                            1
+                                                        ]
+                                                    },
+                                                    "strokeWidth": 0.0009336832971076544,
+                                                    "lineCap": "round",
+                                                    "lineJoin": "round",
+                                                    "fill": {
+                                                        "rgba": [
+                                                            0,
+                                                            0,
+                                                            0,
+                                                            1
+                                                        ]
+                                                    },
+                                                    "opacity": 1
+                                                },
+                                                "pivot": [
+                                                    0.49301067083675126,
+                                                    0.30395174133139097
+                                                ],
+                                                "axes": [
+                                                    -0.7477913441771745,
+                                                    -0.6639338111391032,
+                                                    -0.6639872108619893,
+                                                    0.7477439293044886
+                                                ],
+                                                "nodes": [
+                                                    {
+                                                        "p": [
+                                                            0.4486965304020687,
+                                                            0.31611028554297
+                                                        ],
+                                                        "h1": [
+                                                            0.4419850916018133,
+                                                            0.2626097195331029
+                                                        ],
+                                                        "h2": [
+                                                            0.518208610542374,
+                                                            0.2627889408646165
+                                                        ]
+                                                    },
+                                                    {
+                                                        "p": [
+                                                            0.5653712129368242,
+                                                            0.06273628715337354
+                                                        ],
+                                                        "h1": [
+                                                            0.5359226066767879,
+                                                            0.1599110735464157
+                                                        ],
+                                                        "h2": [
+                                                            0.6243238834944488,
+                                                            0.23250376272050338
+                                                        ]
+                                                    },
+                                                    {
+                                                        "p": [
+                                                            0.37249561548247223,
+                                                            0.46641685094292645
+                                                        ],
+                                                        "h1": [
+                                                            0.5148141135243218,
+                                                            0.5478023795809488
+                                                        ],
+                                                        "h2": [
+                                                            0.32126985607799086,
+                                                            0.44141652950139615
+                                                        ],
+                                                        "smooth": true
+                                                    },
+                                                    {
+                                                        "p": [
+                                                            0.3384301979459905,
+                                                            0.3382646097299748
+                                                        ],
+                                                        "h1": [
+                                                            0.3107771769136862,
+                                                            0.39007795975262377
+                                                        ],
+                                                        "h2": [
+                                                            0.37834547648159444,
+                                                            0.2740024232101452
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "patternTransform": {
+                "centerX": 0,
+                "centerY": 0,
+                "scale": 1,
+                "angle": 0,
+                "pivotX": 0,
+                "pivotY": 0,
+                "bendX": 0,
+                "bendY": 0,
+                "geometric": true
+            }
+        },
+        "visualization": {
+            "className": "VisualizationManager",
+            "params": {
+                "layers": {
+                    "className": "ObjArray",
+                    "params": {
+                        "id": "layers",
+                        "children": [
+                            {
+                                "className": "VisualizationColorSym",
+                                "params": {
+                                    "id": "drawing",
+                                    "enabled": true,
+                                    "useSymmetry": true,
+                                    "opacity": 1,
+                                    "frame": "fit",
+                                    "imageId": "",
+                                    "permutations": "badc cdab",
+                                    "permIndex": 0,
+                                    "useOrbit": false,
+                                    "mask": "",
+                                    "subgroups": {
+                                        "className": "Subgroups",
+                                        "params": {
+                                            "maxIndex": 8,
+                                            "subgroup": "*2/1[4]"
+                                        }
+                                    },
+                                    "coloringType": "mult",
+                                    "colorTiles": {
+                                        "className": "ColorTiles",
+                                        "params": {
+                                            "count": 4,
+                                            "palette": "custom",
+                                            "a": {
+                                                "R": 0.5,
+                                                "G": 0.5,
+                                                "B": 0.5
+                                            },
+                                            "b": {
+                                                "R": 0.5,
+                                                "G": 0.5,
+                                                "B": 0.5
+                                            },
+                                            "c": {
+                                                "R": 1,
+                                                "G": 1,
+                                                "B": 1
+                                            },
+                                            "d": {
+                                                "R": 0,
+                                                "G": 0.33,
+                                                "B": 0.67
+                                            },
+                                            "adjust": {
+                                                "hueShift": 0,
+                                                "satMult": 1,
+                                                "lightOffset": 0,
+                                                "contrastMult": 1
+                                            },
+                                            "edited": {
+                                                "0": "#ffe6a7",
+                                                "1": "#cf8439",
+                                                "2": "#632001",
+                                                "3": "#a14b12",
+                                                "4": "#cffaf6",
+                                                "5": "#63b2ee",
+                                                "6": "#0d4392",
+                                                "7": "#8db87a"
+                                            },
+                                            "alphas": {}
+                                        }
+                                    },
+                                    "useCrown": true,
+                                    "useTilt": false,
+                                    "patternTiltDirection": 0,
+                                    "sortSize": 4,
+                                    "useMipmap": true,
+                                    "interpolation": "linear",
+                                    "transition": {
+                                        "mode": "none",
+                                        "placement2": 1,
+                                        "splane": "line",
+                                        "progress": 0.5,
+                                        "angle": 0,
+                                        "blur": 0,
+                                        "invert": false,
+                                        "showLine": false,
+                                        "splaneParams": {
+                                            "custom": false,
+                                            "lineP0X": -1,
+                                            "lineP0Y": 0,
+                                            "lineP1X": 1,
+                                            "lineP1Y": 0,
+                                            "lineNx": 1,
+                                            "lineNy": 0,
+                                            "circleC0X": 0,
+                                            "circleC0Y": 0,
+                                            "circleC1X": 0,
+                                            "circleC1Y": 0,
+                                            "circleR0": 0,
+                                            "circleR1": 1,
+                                            "docShape": "[none]",
+                                            "sdfRange": "interior",
+                                            "sdfCx": 0,
+                                            "sdfCy": 0,
+                                            "sdfRx": 0.8,
+                                            "sdfRy": 0.6,
+                                            "sdfRadius": 0.8,
+                                            "sdfRound": 0,
+                                            "sdfSides": 6,
+                                            "fillClosed": true,
+                                            "fitToSpace": false,
+                                            "sdfNormalize": true,
+                                            "sdfSize": "256"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "className": "VisualizationOverlay",
+                                "params": {
+                                    "id": "overlay",
+                                    "enabled": false,
+                                    "opacity": 1,
+                                    "overlays": {
+                                        "className": "ObjArray",
+                                        "params": {
+                                            "id": "overlays",
+                                            "children": [
+                                                {
+                                                    "className": "OverlayTiling",
+                                                    "params": {
+                                                        "id": "tiling",
+                                                        "enabled": false,
+                                                        "opacity": 1,
+                                                        "width": 1,
+                                                        "color": "#000000FF",
+                                                        "symmetry": {
+                                                            "type": "renderer",
+                                                            "maxIndex": 8,
+                                                            "cosets": "",
+                                                            "iterations": 0
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "className": "OverlayFundDomain",
+                                                    "params": {
+                                                        "id": "fundDomain",
+                                                        "enabled": false,
+                                                        "opacity": 1,
+                                                        "fill": {
+                                                            "enabled": false,
+                                                            "color": "#FF0000AA"
+                                                        },
+                                                        "outline": {
+                                                            "enabled": true,
+                                                            "width": 1,
+                                                            "color": "#000000AA",
+                                                            "shadowsWidth": 10,
+                                                            "shadowsColor": "#0000FFAA"
+                                                        },
+                                                        "walls": {
+                                                            "enabled": false,
+                                                            "width": 1,
+                                                            "color": "#00000055"
+                                                        },
+                                                        "symmetry": {
+                                                            "type": "renderer",
+                                                            "maxIndex": 8,
+                                                            "cosets": "",
+                                                            "iterations": 0
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "className": "OverlayGenerators",
+                                                    "params": {
+                                                        "id": "generators",
+                                                        "enabled": false,
+                                                        "opacity": 1,
+                                                        "showSides": true,
+                                                        "width": 2,
+                                                        "color": "#0000AAAA",
+                                                        "shadow": {
+                                                            "enabled": true,
+                                                            "color": "#0000AA55",
+                                                            "width": 10
+                                                        },
+                                                        "elements": {
+                                                            "enabled": true,
+                                                            "width": 2,
+                                                            "cone": {
+                                                                "enabled": true,
+                                                                "size": 12,
+                                                                "color2": "#283CDCCC",
+                                                                "color3": "#F08C14CC",
+                                                                "color4": "#14AA78CC",
+                                                                "color5": "#F0C800CC",
+                                                                "color6": "#E61EC8CC",
+                                                                "color7": "#00B4E6CC",
+                                                                "color8": "#7CC818CC",
+                                                                "color": "#808080CC",
+                                                                "outline": "#000000C0"
+                                                            },
+                                                            "mirror": {
+                                                                "enabled": true,
+                                                                "color": "#AA0000FF"
+                                                            },
+                                                            "glide": {
+                                                                "enabled": true,
+                                                                "color": "#AA00AAFF",
+                                                                "dash": 8
+                                                            },
+                                                            "translation": {
+                                                                "enabled": true,
+                                                                "color": "#008888FF"
+                                                            }
+                                                        },
+                                                        "symmetry": {
+                                                            "type": "renderer",
+                                                            "maxIndex": 8,
+                                                            "cosets": "",
+                                                            "iterations": 0
+                                                        }
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "symmetry": {
+            "groupType": "Rosette",
+            "group": {
+                "className": "Group_Rosette",
+                "params": {
+                    "type": "*n",
+                    "n": 2
+                }
+            },
+            "transform": {
+                "translationX": 0,
+                "translationY": 0,
+                "rotation": 0,
+                "scale": 1
+            },
+            "dirichlet": {
+                "enabled": false,
+                "autoSides": true,
+                "baseX": 0.01,
+                "baseY": 0.02,
+                "showPoints": false,
+                "showPlanes": false,
+                "showSides": true,
+                "showLabels": true,
+                "words": "",
+                "searchTime": 10,
+                "depth": 2,
+                "minScale": 0.01,
+                "iterations": 200
+            },
+            "options": {
+                "fastFolding": true,
+                "iterations": 40
+            }
+        },
+        "tools": {
+            "transform": {
+                "className": "InversiveNavigator_v1",
+                "params": {
+                    "mode": "euclidean",
+                    "projection": {
+                        "className": "ProjectionTransform",
+                        "params": {
+                            "enabled": true,
+                            "maps": {
+                                "className": "ObjArray",
+                                "params": {
+                                    "id": "maps",
+                                    "children": []
+                                }
+                            }
+                        }
+                    },
+                    "inversive": {
+                        "enabled": true,
+                        "itrans": [],
+                        "poleSet": false,
+                        "poleX": 0,
+                        "poleY": 0,
+                        "anchored": null
+                    },
+                    "spherical": {
+                        "enabled": false
+                    },
+                    "euclidean": {
+                        "centerX": 0,
+                        "centerY": 0,
+                        "zoom": 0.78,
+                        "angle": 0,
+                        "aspect": 1
+                    },
+                    "options": {
+                        "animation": true,
+                        "infinite": true
+                    }
+                }
+            },
+            "drawing": {
+                "className": "DrawingToolRenderer",
+                "params": {
+                    "symmetry": false,
+                    "brushR": 1,
+                    "brushG": 0,
+                    "brushB": 0,
+                    "brushA": 1,
+                    "brushRadius": 0.01,
+                    "brushBlur": 0.5,
+                    "brushX": 0,
+                    "brushY": 0
+                }
+            }
+        },
+        "scripting": {
+            "scriptParams": {}
+        }
+    }
+}

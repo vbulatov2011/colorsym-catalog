@@ -14,7 +14,7 @@
  "hasAffineClasses": true,
  "sparse": true,
  "unbounded": true,
- "defaultPresetSet": "ro",
+ "defaultPresetSet": "ro2",
  "defaultPresetPrefix": "ro-",
  "renderIterations": {
   "default": 40

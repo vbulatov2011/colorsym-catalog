@@ -680,7 +680,7 @@ if _preset_rel:
         '  <div class="live-foot"><span id="live-foot-hint">%s &middot; powered by SymmHub</span>'
         '<span>Change SymmHub URL in top-right <b>&#9881;</b> settings</span></div>\n'
         '</section>\n' % (''.join(_dtabs), _proj_switch,
-                          'Drag to turn stereographic view &middot; scroll to zoom' if IS_SPHERICAL
+                          'Drag to pan &middot; Ctrl+scroll to zoom' if IS_SPHERICAL
                           else ('Drag to move in the hyperbolic disk &middot; scroll to zoom' if CURVED
                                 else 'Drag to pan &middot; scroll to zoom'))
     )

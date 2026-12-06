@@ -274,7 +274,7 @@
       if (isSphericalLive()) {
         footHint.innerHTML = (liveProj === 'sphere'
           ? (isCoarsePointer ? 'Drag to rotate sphere &middot; pinch to zoom' : 'Drag to rotate sphere &middot; Ctrl+scroll to zoom')
-          : (isCoarsePointer ? 'Drag to turn stereographic view &middot; pinch to zoom' : 'Drag to turn stereographic view &middot; scroll to zoom')) + ' &middot; powered by SymmHub';
+          : (isCoarsePointer ? 'Drag to pan &middot; pinch to zoom' : 'Drag to pan &middot; Ctrl+scroll to zoom')) + ' &middot; powered by SymmHub';
       } else if (/symdraw_klm\.html$/i.test(liveData.app || '')) {
         footHint.innerHTML = (isCoarsePointer
           ? 'Drag for hyperbolic motion &middot; pinch to zoom'

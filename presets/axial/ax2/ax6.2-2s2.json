@@ -1,0 +1,855 @@
+{
+ "name": "ax6.2-2s2",
+ "appInfo": {
+  "appName": "SymRenderer.Group_Spherical.PatternDrawing.InversiveNavigator_v1",
+  "fileFormatRelease": 1
+ },
+ "params": {
+  "files": {},
+  "display": {
+   "backgroundColor": "#FFFFFF00"
+  },
+  "recording": {
+   "animTime": 0,
+   "animSpeed": 1,
+   "startFrame": 0,
+   "endFrame": 100,
+   "currentFrame": 0
+  },
+  "pattern": {
+   "patternParams": {
+    "className": "PatternDrawing",
+    "params": {
+     "id": "drawing1",
+     "resolution": "1024",
+     "useCrown": false,
+     "sprites": true,
+     "spriteResolution": "1024",
+     "layer": "layer1",
+     "style": {
+      "stroked": true,
+      "stroke": "#20304a",
+      "strokeOpacity": 1,
+      "width": 0.0155,
+      "filled": true,
+      "fill": "#000000",
+      "fillOpacity": 1,
+      "fillRule": "nonzero",
+      "cap": "round",
+      "join": "round",
+      "snap": true,
+      "fitCurves": false,
+      "geometry": true,
+      "incremental": false,
+      "keepInCell": true,
+      "geodesic": true,
+      "curvedTiles": true
+     },
+     "layers": {
+      "className": "ObjArray",
+      "params": {
+       "id": "layers",
+       "children": [
+        {
+         "className": "DrawingLayer",
+         "params": {
+          "id": "layer1",
+          "enabled": true,
+          "locked": false,
+          "opacity": 1,
+          "items": [
+           {
+            "type": "path",
+            "closed": true,
+            "points": [
+             0,
+             0,
+             1,
+             0,
+             0.99877,
+             0.04959,
+             0.99511,
+             0.09884,
+             0.98904,
+             0.14767,
+             0.98061,
+             0.196,
+             0.96984,
+             0.24375,
+             0.95677,
+             0.29084,
+             0.94144,
+             0.33717,
+             0.92388,
+             0.38268,
+             0.90412,
+             0.42728,
+             0.88219,
+             0.47089,
+             0.85814,
+             0.51342,
+             0.83199,
+             0.5548,
+             0.80378,
+             0.59494,
+             0.77354,
+             0.63376,
+             0.7413,
+             0.67117,
+             0.70711,
+             0.70711,
+             0.67117,
+             0.7413,
+             0.63376,
+             0.77354,
+             0.59494,
+             0.80378,
+             0.5548,
+             0.83199,
+             0.51342,
+             0.85814,
+             0.47089,
+             0.88219,
+             0.42728,
+             0.90412,
+             0.38268,
+             0.92388,
+             0.33717,
+             0.94144,
+             0.29084,
+             0.95677,
+             0.24375,
+             0.96984,
+             0.196,
+             0.98061,
+             0.14767,
+             0.98904,
+             0.09884,
+             0.99511,
+             0.04959,
+             0.99877,
+             0,
+             1,
+             0,
+             0.78834,
+             0.0812,
+             0.78513,
+             0.1619,
+             0.77551,
+             0.07822,
+             0.69688,
+             0,
+             0.6128,
+             0,
+             0.41421,
+             0,
+             0.24008,
+             -0.10187,
+             0.11715,
+             0,
+             0.11836
+            ],
+            "style": {
+             "stroke": {
+              "rgba": [
+               0.12549019607843137,
+               0.18823529411764706,
+               0.2901960784313726,
+               1
+              ]
+             },
+             "strokeWidth": 0.0155,
+             "lineCap": "round",
+             "lineJoin": "round",
+             "fill": {
+              "rgba": [
+               1,
+               1,
+               1,
+               1
+              ]
+             },
+             "opacity": 1
+            },
+            "tile": {
+             "edges": [
+              {
+               "count": 1,
+               "pair": null,
+               "word": "a",
+               "reversed": false,
+               "locked": true
+              },
+              {
+               "count": 1,
+               "pair": null,
+               "word": "c",
+               "reversed": false,
+               "locked": true
+              },
+              {
+               "count": 4,
+               "pair": 3,
+               "word": "b",
+               "reversed": true,
+               "locked": false
+              },
+              {
+               "count": 4,
+               "pair": 2,
+               "word": "b",
+               "reversed": true,
+               "locked": false
+              }
+             ]
+            },
+            "id": "tile_fd",
+            "geodesic": true,
+            "nodes": [
+             {
+              "p": [
+               0,
+               0
+              ],
+              "h1": null,
+              "h2": null
+             },
+             {
+              "p": [
+               1,
+               0
+              ],
+              "h1": null,
+              "h2": null
+             },
+             {
+              "p": [
+               0,
+               1
+              ],
+              "h1": null,
+              "h2": null
+             },
+             {
+              "p": [
+               0,
+               0.788336
+              ],
+              "h1": null,
+              "h2": null
+             },
+             {
+              "p": [
+               0.161901,
+               0.775513
+              ],
+              "h1": null,
+              "h2": null
+             },
+             {
+              "p": [
+               0,
+               0.612801
+              ],
+              "h1": null,
+              "h2": null
+             },
+             {
+              "p": [
+               1.2078525506817689e-16,
+               0.4142135623730949
+              ],
+              "h1": null,
+              "h2": null
+             },
+             {
+              "p": [
+               0,
+               0.24007859618142577
+              ],
+              "h1": null,
+              "h2": null
+             },
+             {
+              "p": [
+               -0.10186750655623573,
+               0.11714617061155758
+              ],
+              "h1": null,
+              "h2": null
+             },
+             {
+              "p": [
+               0,
+               0.11835807141387272
+              ],
+              "h1": null,
+              "h2": null
+             }
+            ]
+           },
+           {
+            "type": "path",
+            "id": "p9",
+            "closed": true,
+            "points": [
+             0.4941090154186672,
+             0.383561447808874,
+             0.47649995817184154,
+             0.38635180180464074,
+             0.4587971516039548,
+             0.3874234953804475,
+             0.4410016109595257,
+             0.3869112095678,
+             0.42311435148307297,
+             0.38494962539820393,
+             0.3870687370121716,
+             0.37721728611418925,
+             0.3506684301474003,
+             0.3653039257804495,
+             0.31392155284490886,
+             0.3502869926490306,
+             0.2768362270608472,
+             0.3332439349719786,
+             0.20168271787261177,
+             0.2973892389891589,
+             0.21149305600893625,
+             0.313413551239202,
+             0.22264387680977724,
+             0.32915400293203245,
+             0.24855733103055955,
+             0.3595865204112248,
+             0.2786038097860603,
+             0.3882931829570746,
+             0.3119640423273811,
+             0.41488038209992056,
+             0.3478187579056235,
+             0.4389545093701014,
+             0.385348685771889,
+             0.4601219562979557,
+             0.4237345551772792,
+             0.47798911441382225,
+             0.4621570953728956,
+             0.49216237524803963,
+             0.4997970356098399,
+             0.5022481303309465,
+             0.5358351051392136,
+             0.5078527711928817,
+             0.5529974162795307,
+             0.5088516711442158,
+             0.5694520332121182,
+             0.5085826893641839,
+             0.5850965470933638,
+             0.5069966247940785,
+             0.5998285490796553,
+             0.5040442763751918,
+             0.6135456303273803,
+             0.4996764430488161,
+             0.6261453819929266,
+             0.4938439237562438,
+             0.6375253952326818,
+             0.48649751743876724,
+             0.6475832612030336,
+             0.4775880230376788,
+             0.6562165710603696,
+             0.46706623949427073,
+             0.6633229159610776,
+             0.45488296574983544,
+             0.6687998870615455,
+             0.44098900074566516,
+             0.6725450755181606,
+             0.42533514342305234,
+             0.6757254621404578,
+             0.40361877660044765,
+             0.6745021105739589,
+             0.38355887273528433,
+             0.6691464332959595,
+             0.3653338588332578,
+             0.6599298427837548,
+             0.34912216190006384,
+             0.6471237515146402,
+             0.335102208941398,
+             0.6309995719659109,
+             0.32345242696295595,
+             0.6118287166148627,
+             0.31435124297043315,
+             0.5898825979387905,
+             0.3079770839695254,
+             0.5750458402126408,
+             0.3063366927978892,
+             0.5609285919586606,
+             0.30593740011267784,
+             0.5352474338989084,
+             0.30852567308877643,
+             0.5238809291089861,
+             0.31134502019370974,
+             0.5136287438229329,
+             0.3150690286723147,
+             0.5045895805486735,
+             0.31961358924640293,
+             0.496862141794133,
+             0.32489459263778614,
+             0.4905451300672361,
+             0.33082792956827606,
+             0.4857372478759076,
+             0.3373294907596843,
+             0.48253719772807246,
+             0.3443151669338226,
+             0.48104368213165555,
+             0.35170084881250263,
+             0.48135540359458173,
+             0.3594024271175361,
+             0.4835710646247758,
+             0.36733579257073473,
+             0.4877893677301627,
+             0.3754168358939102
+            ],
+            "style": {
+             "stroke": {
+              "rgba": [
+               0.12549019607843137,
+               0.18823529411764706,
+               0.2901960784313726,
+               1
+              ]
+             },
+             "strokeWidth": 0.002546948494079813,
+             "lineCap": "round",
+             "lineJoin": "round",
+             "fill": {
+              "rgba": [
+               0,
+               0,
+               0,
+               1
+              ]
+             },
+             "opacity": 1
+            },
+            "pivot": [
+             0.437151712157398,
+             0.40364583333333337
+            ],
+            "axes": [
+             -0.029199522301288815,
+             0.9995736030415051,
+             -0.9995736030415051,
+             -0.029199522301288815
+            ],
+            "nodes": [
+             {
+              "p": [
+               0.4941090154186672,
+               0.383561447808874
+              ],
+              "h1": [
+               0.45462517106646283,
+               0.340103528956632
+              ],
+              "h2": [
+               0.40044584650423753,
+               0.40326586318442253
+              ]
+             },
+             {
+              "p": [
+               0.20168271787261177,
+               0.2973892389891589
+              ],
+              "h1": [
+               0.3027393894584035,
+               0.34389437663076516
+              ],
+              "h2": [
+               0.29881296344980757,
+               0.4696542221971252
+              ]
+             },
+             {
+              "p": [
+               0.6725450755181606,
+               0.42533514342305234
+              ],
+              "h1": [
+               0.6421966930809901,
+               0.6018706509935767
+              ],
+              "h2": [
+               0.6871390129647216,
+               0.3653748164023587
+              ],
+              "smooth": true
+             },
+             {
+              "p": [
+               0.5898825979387905,
+               0.3079770839695254
+              ],
+              "h1": [
+               0.651864676639641,
+               0.3211802062002857
+              ],
+              "h2": [
+               0.5090100025987393,
+               0.2957692074846646
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   "patternTransform": {
+    "centerX": 0,
+    "centerY": 0,
+    "scale": 1,
+    "angle": 0,
+    "pivotX": 0,
+    "pivotY": 0,
+    "bendX": 0,
+    "bendY": 0,
+    "geometric": true
+   }
+  },
+  "visualization": {
+   "className": "VisualizationManager",
+   "params": {
+    "layers": {
+     "className": "ObjArray",
+     "params": {
+      "id": "layers",
+      "children": [
+       {
+        "className": "VisualizationColorSym",
+        "params": {
+         "id": "drawing",
+         "enabled": true,
+         "useSymmetry": true,
+         "opacity": 1,
+         "frame": "fit",
+         "imageId": "",
+         "permutations": "",
+         "permIndex": 0,
+         "useOrbit": false,
+         "mask": "",
+         "subgroups": {
+          "className": "Subgroups",
+          "params": {
+           "maxIndex": 8,
+           "subgroup": "[select]"
+          }
+         },
+         "coloringType": "mult",
+         "colorTiles": {
+          "className": "ColorTiles",
+          "params": {
+           "count": 6,
+           "palette": "custom",
+           "a": {
+            "R": 0.5,
+            "G": 0.5,
+            "B": 0.5
+           },
+           "b": {
+            "R": 0.5,
+            "G": 0.5,
+            "B": 0.5
+           },
+           "c": {
+            "R": 1,
+            "G": 1,
+            "B": 1
+           },
+           "d": {
+            "R": 0,
+            "G": 0.33,
+            "B": 0.67
+           },
+           "adjust": {
+            "hueShift": 0,
+            "satMult": 1,
+            "lightOffset": 0,
+            "contrastMult": 1
+           },
+           "edited": {
+            "0": "#ffe6a7",
+            "1": "#cf8439",
+            "2": "#632001",
+            "3": "#a14b12",
+            "4": "#cffaf6",
+            "5": "#63b2ee",
+            "6": "#0d4392",
+            "7": "#8db87a"
+           },
+           "alphas": {}
+          }
+         },
+         "useCrown": true,
+         "useTilt": false,
+         "patternTiltDirection": 0,
+         "sortSize": 4,
+         "useMipmap": true,
+         "interpolation": "linear",
+         "transition": {
+          "mode": "none",
+          "placement2": 1,
+          "splane": "line",
+          "progress": 0.5,
+          "angle": 0,
+          "blur": 0,
+          "invert": false,
+          "showLine": false,
+          "splaneParams": {
+           "custom": false,
+           "lineP0X": -1,
+           "lineP0Y": 0,
+           "lineP1X": 1,
+           "lineP1Y": 0,
+           "lineNx": 1,
+           "lineNy": 0,
+           "circleC0X": 0,
+           "circleC0Y": 0,
+           "circleC1X": 0,
+           "circleC1Y": 0,
+           "circleR0": 0,
+           "circleR1": 1,
+           "docShape": "[none]",
+           "sdfRange": "interior",
+           "sdfCx": 0,
+           "sdfCy": 0,
+           "sdfRx": 0.8,
+           "sdfRy": 0.6,
+           "sdfRadius": 0.8,
+           "sdfRound": 0,
+           "sdfSides": 6,
+           "fillClosed": true,
+           "fitToSpace": false,
+           "sdfNormalize": true,
+           "sdfSize": "256"
+          }
+         }
+        }
+       },
+       {
+        "className": "VisualizationOverlay",
+        "params": {
+         "id": "overlay",
+         "enabled": false,
+         "opacity": 1,
+         "overlays": {
+          "className": "ObjArray",
+          "params": {
+           "id": "overlays",
+           "children": [
+            {
+             "className": "OverlayTiling",
+             "params": {
+              "id": "tiling",
+              "enabled": false,
+              "opacity": 1,
+              "width": 1,
+              "color": "#000000FF",
+              "symmetry": {
+               "type": "renderer",
+               "maxIndex": 8,
+               "cosets": "",
+               "iterations": 0
+              }
+             }
+            },
+            {
+             "className": "OverlayFundDomain",
+             "params": {
+              "id": "fundDomain",
+              "enabled": false,
+              "opacity": 1,
+              "fill": {
+               "enabled": false,
+               "color": "#FF0000AA"
+              },
+              "outline": {
+               "enabled": true,
+               "width": 1,
+               "color": "#000000AA",
+               "shadowsWidth": 10,
+               "shadowsColor": "#0000FFAA"
+              },
+              "walls": {
+               "enabled": false,
+               "width": 1,
+               "color": "#00000055"
+              },
+              "symmetry": {
+               "type": "renderer",
+               "maxIndex": 8,
+               "cosets": "",
+               "iterations": 0
+              }
+             }
+            },
+            {
+             "className": "OverlayGenerators",
+             "params": {
+              "id": "generators",
+              "enabled": false,
+              "opacity": 1,
+              "showSides": true,
+              "width": 2,
+              "color": "#0000AAAA",
+              "shadow": {
+               "enabled": true,
+               "color": "#0000AA55",
+               "width": 10
+              },
+              "elements": {
+               "enabled": true,
+               "width": 2,
+               "cone": {
+                "enabled": true,
+                "size": 12,
+                "color2": "#283CDCCC",
+                "color3": "#F08C14CC",
+                "color4": "#14AA78CC",
+                "color5": "#F0C800CC",
+                "color6": "#E61EC8CC",
+                "color7": "#00B4E6CC",
+                "color8": "#7CC818CC",
+                "color": "#808080CC",
+                "outline": "#000000C0"
+               },
+               "mirror": {
+                "enabled": true,
+                "color": "#AA0000FF"
+               },
+               "glide": {
+                "enabled": true,
+                "color": "#AA00AAFF",
+                "dash": 8
+               },
+               "translation": {
+                "enabled": true,
+                "color": "#008888FF"
+               }
+              },
+              "symmetry": {
+               "type": "renderer",
+               "maxIndex": 8,
+               "cosets": "",
+               "iterations": 0
+              }
+             }
+            }
+           ]
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "symmetry": {
+   "groupType": "Spherical",
+   "group": {
+    "className": "Group_Spherical",
+    "params": {
+     "type": "2*n",
+     "n": 2,
+     "subtype": 0,
+     "centered": false
+    }
+   },
+   "transform": {
+    "translationX": 0,
+    "translationY": 0,
+    "rotation": 0,
+    "scale": 1
+   },
+   "dirichlet": {
+    "enabled": false,
+    "autoSides": true,
+    "baseX": 0.01,
+    "baseY": 0.02,
+    "showPoints": false,
+    "showPlanes": false,
+    "showSides": true,
+    "showLabels": true,
+    "words": "",
+    "searchTime": 10,
+    "depth": 2,
+    "minScale": 0.01,
+    "iterations": 200
+   },
+   "options": {
+    "fastFolding": true,
+    "iterations": 40
+   }
+  },
+  "tools": {
+   "transform": {
+    "className": "InversiveNavigator_v1",
+    "params": {
+     "mode": "spherical",
+     "projection": {
+      "className": "ProjectionTransform",
+      "params": {
+       "enabled": true,
+       "maps": {
+        "className": "ObjArray",
+        "params": {
+         "id": "maps",
+         "children": []
+        }
+       }
+      }
+     },
+     "inversive": {
+      "enabled": true,
+      "itrans": [],
+      "poleSet": false,
+      "poleX": 0,
+      "poleY": 0,
+      "anchored": null
+     },
+     "spherical": {
+      "enabled": false
+     },
+     "euclidean": {
+      "centerX": 0,
+      "centerY": 0,
+      "zoom": 0.666667,
+      "angle": 0,
+      "aspect": 1
+     },
+     "options": {
+      "animation": true,
+      "infinite": true
+     }
+    }
+   },
+   "drawing": {
+    "className": "DrawingToolRenderer",
+    "params": {
+     "symmetry": false,
+     "brushR": 1,
+     "brushG": 0,
+     "brushB": 0,
+     "brushA": 1,
+     "brushRadius": 0.01,
+     "brushBlur": 0.5,
+     "brushX": 0,
+     "brushY": 0
+    }
+   }
+  },
+  "scripting": {
+   "scriptParams": {}
+  }
+ }
+}

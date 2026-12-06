@@ -48,6 +48,11 @@
    "label": "axial centered=false spherical presets (n=2..6, <=6 colors)",
    "created": "2026-12-04",
    "family": "axial"
+  },
+  "ro2": {
+   "label": "rosette ro2 presets (n=2..8, <=8 colors)",
+   "created": "2026-12-06",
+   "family": "rosette"
   }
  },
  "mainByFamily": {
@@ -56,6 +61,6 @@
   "axial": "ax2",
   "polyhedral": "ph2",
   "hyperbolic": "hyp",
-  "rosette": "ro"
+  "rosette": "ro2"
  }
 }

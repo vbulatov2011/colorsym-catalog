@@ -1,0 +1,23 @@
+{
+ "name": "ro2",
+ "label": "rosette ro2 presets (n=2..8, <=8 colors)",
+ "created": "2026-12-06",
+ "family": "rosette",
+ "set": "ro2",
+ "presets": {
+  "2": "presets/rosette/ro2/ro-2.json",
+  "3": "presets/rosette/ro2/ro-3.json",
+  "4": "presets/rosette/ro2/ro-4.json",
+  "5": "presets/rosette/ro2/ro-5.json",
+  "6": "presets/rosette/ro2/ro-6.json",
+  "7": "presets/rosette/ro2/ro-7.json",
+  "8": "presets/rosette/ro2/ro-8.json",
+  "*2": "presets/rosette/ro2/ro-s2.json",
+  "*3": "presets/rosette/ro2/ro-s3.json",
+  "*4": "presets/rosette/ro2/ro-s4.json",
+  "*5": "presets/rosette/ro2/ro-s5.json",
+  "*6": "presets/rosette/ro2/ro-s6.json",
+  "*7": "presets/rosette/ro2/ro-s7.json",
+  "*8": "presets/rosette/ro2/ro-s8.json"
+ }
+}

@@ -1,7 +1,7 @@
 /*
   make_spherical_v2_presets.mjs — generates spherical-projection presets:
     1. New axial preset family (centered=false, finite FD inside unit circle):
-         presets/axial/ax2/ax_<fam>_<n>_<stem>.json  (35 groups, 7 families x n = 2..6)
+         presets/axial/ax2/ax<fam>.<n>-<stem>.json  (35 groups, 7 families x n = 2..6)
        Uses curved tileFromDomain (exact finite lune / half-lune / quarter-lune
        inside |z| <= 1), a 4-node black asymmetric comma motif (p9) centered at
        each domain's largest inscribed circle, spherical projection enabled,
@@ -198,7 +198,7 @@ const AXIAL_GLOBE_ITRANS = composeSphereRotations([
   [[1, 0, 0], 42],
 ]);
 
-// 1. Generate all 35 axial presets (7 families x n = 2..6) -> presets/axial/ax2/ax_<fam>_<n>_<stem>.json
+// 1. Generate all 35 axial presets (7 families x n = 2..6) -> presets/axial/ax2/ax<fam>.<n>-<stem>.json
 const ax2Dir = join(CAT, 'presets', 'axial', 'ax2');
 mkdirSync(ax2Dir, { recursive: true });
 const AXIAL_TYPES = ['nn', 'nx', 'n*', '*nn', '22n', '2*n', '*22n'];
@@ -209,7 +209,7 @@ for (let ti = 0; ti < AXIAL_TYPES.length; ti++) {
   for (let n = 2; n <= 6; n++) {
     const gName = type.replace(/n/g, String(n));
     const stem = gName.replace(/\*/g, 's');
-    const presetName = `ax_${ti + 1}_${n}_${stem}`;
+    const presetName = `ax${ti + 1}.${n}-${stem}`;
 
     const maker = new Group_Spherical({ type, n, subtype: 0, centered: false });
     const group = maker.getGroup();

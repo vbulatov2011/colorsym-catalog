@@ -171,7 +171,7 @@ def cmd_new(args):
         if name_g in given:
             presets[name_g] = given[name_g]
             continue
-        pat = re.compile(r'[A-Za-z0-9_]+[-_]%s\.json' % re.escape(spelling(name_g)))
+        pat = re.compile(r'[A-Za-z0-9_.]+[-_]%s\.json' % re.escape(spelling(name_g)))
         hits = sorted((f for f in files if pat.fullmatch(f)),
                       key=lambda f: os.path.getmtime(P.path(set_dir, f)))
         if not hits:
